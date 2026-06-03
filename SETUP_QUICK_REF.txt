@@ -1,0 +1,140 @@
+# Quick Reference - Image Upload Features
+
+## 🚀 Immediate Actions Required
+
+### 1. Add Database Columns (MUST DO)
+Run this SQL in Supabase SQL Editor:
+```sql
+ALTER TABLE agents ADD COLUMN IF NOT EXISTS agent_image_url TEXT;
+ALTER TABLE testimonials ADD COLUMN IF NOT EXISTS testimonial_image_url TEXT;
+```
+
+### 2. Test Features
+- Agent profile pic: Admin → Agents → "+ Add Agent" → Select profile picture
+- Testimonial photo: Admin → Testimonials → "+ Add Testimonial" → Select client photo
+
+---
+
+## 📝 What Changed
+
+### HTML Updates (admin.html)
+| Feature | Change |
+|---------|--------|
+| Properties | Emoji 📷 → SVG camera icon |
+| Agents | New "Profile Picture" field with SVG icon |
+| Testimonials | New "Client Photo" field with SVG icon |
+
+### JavaScript Updates (admin.html)
+- `uploadAgentImage()` - Uploads profile pictures to storage
+- `uploadTestimonialImage()` - Uploads client photos to storage
+- Drag-and-drop handlers for both
+- Form submission auto-uploads images
+- Image preview display (circular for testimonials)
+
+### CSS Updates (admin.css)
+```css
+.image-upload-label { /* SVG icon styling */ }
+.image-preview-item { /* Preview container */ }
+.dragging { /* Drag-over state */ }
+#testimonialImagePreview img { border-radius: 50%; } /* Circular */ 
+```
+
+---
+
+## 🎨 SVG Icons Used
+
+### Camera Icon (Properties)
+- Professional camera/lens design
+- Color: #d4c5b0 (brand brown)
+- Size: 32×32px
+
+### User Icon (Agents & Testimonials)
+- Person silhouette profile picture
+- Color: #d4c5b0 (brand brown)
+- Size: 32×32px
+
+---
+
+## 💾 Storage Configuration
+
+| Field | Table | Column | Storage Type |
+|-------|-------|--------|--------------|
+| Properties | properties | image_url | TEXT |
+| Properties | properties | images | JSONB array |
+| Agents | agents | agent_image_url | TEXT |
+| Testimonials | testimonials | testimonial_image_url | TEXT |
+
+**Bucket**: property-images (all stored here)
+**File Naming**:
+- Agents: `agent-{id}-{timestamp}-{random}.{ext}`
+- Testimonials: `testimonial-{id}-{timestamp}-{random}.{ext}`
+
+---
+
+## ✅ Checklist
+
+- [ ] Run SQL to add database columns
+- [ ] Test agent profile upload
+- [ ] Test testimonial client photo upload
+- [ ] Verify images appear in database
+- [ ] (Optional) Update display pages to show profile pictures
+
+---
+
+## 🔗 File Locations
+
+| File | Purpose |
+|------|---------|
+| admin.html | All HTML/JS for image uploads |
+| admin.css | Styling for upload fields and previews |
+| ADD_IMAGE_COLUMNS_AGENTS_TESTIMONIALS.sql | SQL to add database columns |
+| IMAGE_UPLOAD_GUIDE.md | Complete implementation guide |
+
+---
+
+## 🆘 Quick Troubleshooting
+
+**Images not uploading?**
+- Check: Browser console (F12 → Console)
+- Run: SQL to add columns
+- Verify: Storage bucket exists in Supabase
+
+**Preview not showing?**
+- Check: File format (JPG, PNG, WebP, GIF only)
+- Check: File size (under 5MB)
+- Clear: Browser cache
+
+**Column errors in database?**
+- Run: The SQL migration file
+- Check: Supabase Dashboard → Tables
+
+---
+
+## 📞 Key Functions
+
+```javascript
+// Upload agent image
+uploadAgentImage(agentId) → returns image URL or null
+
+// Upload testimonial image  
+uploadTestimonialImage(testimonialId) → returns image URL or null
+
+// Render agent preview
+renderAgentImagePreview() → displays image + remove button
+
+// Render testimonial preview
+renderTestimonialImagePreview() → displays circular image + remove button
+```
+
+---
+
+## 🎯 Next Phase - Display Images
+
+To show profile pictures on public site:
+1. Update properties.html to display agent profile pics
+2. Update properties.html to display testimonial circular photos
+3. Add CSS for profile picture styling
+
+---
+
+**Status**: ✅ Implementation Complete - Ready for Testing

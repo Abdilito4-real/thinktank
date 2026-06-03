@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Properties | Think Tank - Premium Real Estate</title>
+    <meta name="description" content="Discover our curated collection of premium properties. Find your dream home or investment property with Think Tank.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2L4 10V30H28V10L16 2Z' stroke='%236F4E37' stroke-width='1.5' fill='none'/><path d='M10 18V30M22 18V30M16 8V20' stroke='%236F4E37' stroke-width='1.5'/></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap');
+
+        /* Navigation */
+        .navbar {
+            background: #ffffff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.95);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2d3e50;
+        }
+
+        .logo svg {
+            width: 32px;
+            height: 32px;
+            color: #8b7355;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: #8b7355;
+        }
+
+        .cta-button {
+            background: linear-gradient(105deg, #8b7355 0%, #6b5740 100%);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(107, 87, 64, 0.25);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .mobile-menu-btn span {
+            width: 25px;
+            height: 2px;
+            background: #2d3e50;
+            transition: 0.2s;
+        }
+
+        /* Properties Hero Section */
+        .properties-hero {
+            background: linear-gradient(135deg, #f5f0eb 0%, #e8e0d8 100%);
+            padding: 4rem 0;
+            position: relative;
+        }
+
+        .properties-hero .section-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .properties-hero .subtitle {
+            font-size: 1.1rem;
+            color: #475569;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Enhanced Search & Filters */
+        .search-filters {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 2rem;
+            border-radius: 28px;
+            box-shadow: 0 10px 35px -12px rgba(0,0,0,0.1);
+            border: 1.5px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 1rem 1.25rem;
+            border: 1.5px solid rgba(226, 232, 240, 0.7);
+            border-radius: 60px;
+            font-size: 1rem;
+            transition: all 0.2s;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #8b7355;
+            box-shadow: 0 0 0 4px rgba(139, 115, 85, 0.12);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .search-btn {
+            background: linear-gradient(105deg, #8b7355 0%, #6b5740 100%);
+            color: white;
+            border: none;
+            padding: 0 2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(107, 87, 64, 0.2);
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(107, 87, 64, 0.3);
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .filters select,
+        .filters input {
+            padding: 0.75rem 1.25rem;
+            border: 1.5px solid rgba(226, 232, 240, 0.7);
+            border-radius: 60px;
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.8);
+            min-width: 140px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filters select:focus,
+        .filters input:focus {
+            outline: none;
+            border-color: #8b7355;
+            box-shadow: 0 0 0 3px rgba(139, 115, 85, 0.1);
+        }
+
+        .price-range {
+            display: flex;
+            gap: 0.75rem;
+            grid-column: 1 / -1;
+        }
+
+        .price-range input {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .clear-filters {
+            background: linear-gradient(135deg, rgba(241, 245, 249, 0.8), rgba(226, 232, 240, 0.6));
+            border: 1.5px solid rgba(226, 232, 240, 0.7);
+            padding: 0.75rem 1.5rem;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            grid-column: 1 / -1;
+        }
+
+        .clear-filters:hover {
+            background: linear-gradient(135deg, rgba(226, 232, 240, 0.9), rgba(203, 213, 225, 0.8));
+        }
+
+        .results-count {
+            margin: 1.5rem 0 1rem;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        /* Enhanced Property Cards Grid */
+        .properties-section {
+            padding: 3rem 0 5rem;
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .property-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            border: 1.5px solid rgba(255, 255, 255, 0.6);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .property-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);
+            border-color: rgba(139, 115, 85, 0.2);
+        }
+
+        .property-image {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f5f0eb 0%, #e8e0d8 100%);
+        }
+
+        .property-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .property-card:hover .property-image img {
+            transform: scale(1.08);
+        }
+
+        .property-status {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: linear-gradient(135deg, #8b7355 0%, #6b5740 100%);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 12px rgba(107, 87, 64, 0.25);
+        }
+
+        .property-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(6px);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .property-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .property-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .property-location {
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .property-features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin: 1rem 0;
+            padding: 1rem 0;
+            border-top: 1.5px solid rgba(226, 232, 240, 0.5);
+            border-bottom: 1.5px solid rgba(226, 232, 240, 0.5);
+        }
+
+        .feature-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .feature-item strong {
+            font-size: 1rem;
+            color: #1e293b;
+            margin-bottom: 0.25rem;
+        }
+
+        .feature-item span {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .property-description {
+            font-size: 0.85rem;
+            color: #5b6e8c;
+            line-height: 1.5;
+            margin: 1rem 0;
+        }
+
+        .property-amenities {
+            margin: 1rem 0;
+        }
+
+        .amenities-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #475569;
+            display: block;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .amenities-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .amenities-list li {
+            background: linear-gradient(135deg, rgba(245, 240, 235, 0.8), rgba(237, 230, 223, 0.6));
+            border: 1px solid rgba(226, 232, 240, 0.5);
+            padding: 0.3rem 0.85rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            color: #475569;
+            font-weight: 500;
+        }
+
+        .property-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1.5px solid rgba(226, 232, 240, 0.5);
+        }
+
+        .property-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #8b7355 0%, #6b5740 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .view-btn {
+            background: linear-gradient(105deg, #8b7355 0%, #6b5740 100%);
+            color: white;
+            text-decoration: none;
+            padding: 0.7rem 1.4rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(107, 87, 64, 0.2);
+        }
+
+        .view-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(107, 87, 64, 0.3);
+        }
+
+        /* Empty State */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem 2rem;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            border: 1.5px solid rgba(255, 255, 255, 0.6);
+            color: #64748b;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(180deg, #0f172a 0%, #1a2a3a 100%);
+            color: #cbd5e1;
+            padding: 3rem 0 2rem;
+            margin-top: 3rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-column h4 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-column a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-column a:hover {
+            color: #c9b59d;
+        }
+
+        .footer-logo {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(148,163,184,0.2);
+            margin-top: 2rem;
+        }
+
+        /* Modal */
+        .contact-modal {
+            border: none;
+            border-radius: 28px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-content {
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -1rem;
+            right: -1rem;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-close:hover {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 0.85rem 1rem;
+            border: 1.5px solid rgba(226, 232, 240, 0.7);
+            border-radius: 16px;
+            font-family: inherit;
+            background: rgba(255, 255, 255, 0.8);
+            transition: all 0.2s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #8b7355;
+            box-shadow: 0 0 0 3px rgba(139, 115, 85, 0.1);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .submit-btn {
+            background: linear-gradient(105deg, #8b7355 0%, #6b5740 100%);
+            color: white;
+            border: none;
+            padding: 0.85rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(107, 87, 64, 0.2);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(107, 87, 64, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .container { 
+                padding: 0 1.25rem; 
+            }
+            
+            .navbar-container {
+                padding: 1rem 1.25rem;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                padding: 1.5rem;
+                gap: 1rem;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+                border-bottom: 1.5px solid rgba(226, 232, 240, 0.5);
+                z-index: 99;
+            }
+
+            .nav-menu.active { 
+                display: flex; 
+            }
+
+            .mobile-menu-btn { 
+                display: flex; 
+            }
+
+            .properties-hero .section-title { 
+                font-size: 2rem; 
+            }
+
+            .properties-grid { 
+                grid-template-columns: 1fr;
+            }
+
+            .search-filters {
+                padding: 1.5rem;
+            }
+
+            .filters { 
+                grid-template-columns: 1fr;
+            }
+
+            .filters select, 
+            .filters input, 
+            .price-range { 
+                width: 100%; 
+            }
+
+            .search-box { 
+                flex-direction: column;
+            }
+
+            .property-image {
+                height: 200px;
+            }
+
+            .property-card {
+                border-radius: 20px;
+            }
+
+            .property-content {
+                padding: 1.25rem;
+            }
+
+            .property-title {
+                font-size: 1.1rem;
+            }
+
+            .property-footer {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            .clear-filters {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container { 
+                padding: 0 1rem; 
+            }
+
+            .properties-hero {
+                padding: 2.5rem 0;
+            }
+
+            .properties-hero .section-title { 
+                font-size: 1.75rem; 
+            }
+
+            .properties-hero .subtitle {
+                font-size: 0.95rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .properties-grid {
+                gap: 1.5rem;
+            }
+
+            .search-filters {
+                padding: 1.25rem;
+                border-radius: 20px;
+            }
+
+            .search-box input {
+                padding: 0.85rem 1rem;
+                font-size: 16px;
+            }
+
+            .search-btn {
+                padding: 0 1.5rem;
+            }
+
+            .filters select,
+            .filters input {
+                padding: 0.65rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .property-image {
+                height: 180px;
+            }
+
+            .property-content {
+                padding: 1rem;
+            }
+
+            .property-title {
+                font-size: 1rem;
+            }
+
+            .property-features-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.5rem;
+                margin: 0.75rem 0;
+                padding: 0.75rem 0;
+            }
+
+            .feature-item strong {
+                font-size: 0.9rem;
+            }
+
+            .amenities-list {
+                gap: 0.4rem;
+            }
+
+            .amenities-list li {
+                padding: 0.25rem 0.65rem;
+                font-size: 0.65rem;
+            }
+
+            .property-price {
+                font-size: 1.25rem;
+            }
+
+            .view-btn {
+                padding: 0.6rem 1rem;
+                font-size: 0.75rem;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-column h4 {
+                margin-top: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container navbar-container">
+        <a href="/index.html" style="text-decoration: none;">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <path d="M16 2L4 10V30H28V10L16 2Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                    <path d="M10 18V30M22 18V30M16 8V20" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+                <span>Think Tank</span>
+            </div>
+        </a>
+        
+        <div class="nav-banner">
+            <ul id="nav-menu" class="nav-menu">
+                <li><a href="/index.html" class="nav-link">Home</a></li>
+                <li><a href="/properties.html" class="nav-link" style="color:#8b7355;">Properties</a></li>
+                <li><a href="/index.html#services" class="nav-link">Services</a></li>
+                <li><a href="/index.html#contact" class="nav-link">Contact</a></li>
+                <li><a href="/admin.html" class="nav-link">Admin</a></li>
+            </ul>
+        </div>
+        
+        <button class="cta-button" onclick="document.getElementById('contact-modal').showModal()">Book a Call</button>
+        
+        <button class="mobile-menu-btn" id="mobile-menu-btn">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<section class="properties-hero">
+    <div class="container">
+        <h1 class="section-title">Discover Premium Properties</h1>
+        <p class="subtitle">Explore our curated collection of luxury homes, commercial spaces, and investment opportunities.</p>
+        
+        <div class="search-filters">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search by title, description, or location...">
+                <button id="search-btn" class="search-btn">Search</button>
+            </div>
+            
+            <div class="filters">
+                <select id="type-filter">
+                    <option value="">All Property Types</option>
+                    <option value="Residential">Residential</option>
+                    <option value="Commercial">Commercial</option>
+                    <option value="Land">Land</option>
+                    <option value="Mixed-Use">Mixed-Use</option>
+                </select>
+                
+                <select id="bedrooms-filter">
+                    <option value="">Any Bedrooms</option>
+                    <option value="1">1 Bedroom</option>
+                    <option value="2">2 Bedrooms</option>
+                    <option value="3">3 Bedrooms</option>
+                    <option value="4">4+ Bedrooms</option>
+                </select>
+                
+                <input type="text" id="location-filter" placeholder="Location">
+                
+                <div class="price-range">
+                    <input type="number" id="min-price" placeholder="Min Price" min="0">
+                    <input type="number" id="max-price" placeholder="Max Price" min="0">
+                </div>
+                
+                <button id="clear-filters" class="clear-filters">Clear Filters</button>
+            </div>
+        </div>
+        
+        <div class="results-count" id="results-count"></div>
+    </div>
+</section>
+
+<section class="properties-section">
+    <div class="container">
+        <div id="properties-list" class="properties-grid">
+            <!-- Properties will be loaded here -->
+            <div class="empty-state">Loading premium properties...</div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/index.html">Home</a></li>
+                    <li><a href="/properties.html">Properties</a></li>
+                    <li><a href="/index.html#services">Services</a></li>
+                    <li><a href="/admin.html">Admin</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:+1234567890">+1 (234) 567-890</a></li>
+                    <li><a href="mailto:info@thinktank.com">info@thinktank.com</a></li>
+                    <li>123 Architecture Ave, City, State</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-logo">
+            <svg width="40" height="40" viewBox="0 0 32 32" fill="none">
+                <path d="M16 2L4 10V30H28V10L16 2Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                <path d="M10 18V30M22 18V30M16 8V20" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <p>&copy; 2025 Think Tank. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<dialog id="contact-modal" class="contact-modal">
+    <div class="modal-content">
+        <button class="modal-close" onclick="document.getElementById('contact-modal').close()">×</button>
+        <h3>Schedule a Call</h3>
+        <form id="contact-form" class="contact-form">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <input type="tel" name="phone" placeholder="Your Phone">
+            <textarea name="message" placeholder="Your Message" rows="4"></textarea>
+            <button type="submit" class="submit-btn">Schedule Call</button>
+        </form>
+    </div>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+    
+    const supabaseUrl = 'https://rejpjrtfilmtbloscrmw.supabase.co';
+    const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJlanBqcnRmaWxtdGJsb3Njcm13Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0NjY3NDAsImV4cCI6MjA5NjA0Mjc0MH0.aXfVsTxX__eyROcym9P4QNFFH0QAtpdvXF0_AG5EUqw';
+    const supabase = createClient(supabaseUrl, supabaseKey);
+    
+    let allProperties = [];
+    let filteredProperties = [];
+    
+    function formatPrice(price) {
+        return '$' + price.toLocaleString();
+    }
+    
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+    
+    async function loadProperties() {
+        const { data, error } = await supabase
+            .from('properties')
+            .select('*')
+            .eq('status', 'Available')
+            .order('created_at', { ascending: false });
+        
+        if (error) {
+            console.error('Error loading properties:', error);
+            document.getElementById('properties-list').innerHTML = '<div class="empty-state">Unable to load properties. Please try again.</div>';
+            return;
+        }
+        
+        allProperties = data || [];
+        filteredProperties = [...allProperties];
+        renderProperties();
+        updateResultsCount();
+    }
+    
+    function renderProperties() {
+        const container = document.getElementById('properties-list');
+        
+        if (filteredProperties.length === 0) {
+            container.innerHTML = '<div class="empty-state">No properties found matching your criteria.</div>';
+            return;
+        }
+        
+        container.innerHTML = filteredProperties.map(property => {
+            const description = property.description ? property.description.substring(0, 110) + '...' : '';
+            const amenities = property.amenities ? (Array.isArray(property.amenities) ? property.amenities : JSON.parse(property.amenities || '[]')) : [];
+            const primaryImage = property.image_url || '/assets/placeholder.jpg';
+            
+            return `
+                <div class="property-card">
+                    <div class="property-image">
+                        <img src="${escapeHtml(primaryImage)}" alt="${escapeHtml(property.title)}" onerror="this.src='/assets/placeholder.jpg'">
+                        <span class="property-status">${escapeHtml(property.status || 'Available')}</span>
+                        ${property.featured ? '<span class="property-badge">Featured</span>' : ''}
+                    </div>
+                    <div class="property-content">
+                        <h3 class="property-title">${escapeHtml(property.title)}</h3>
+                        <div class="property-location">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            ${escapeHtml(property.location)}
+                        </div>
+                        
+                        <div class="property-features-grid">
+                            ${property.bedrooms ? `<div class="feature-item"><strong>${property.bedrooms}</strong><span>Beds</span></div>` : ''}
+                            ${property.bathrooms ? `<div class="feature-item"><strong>${property.bathrooms}</strong><span>Baths</span></div>` : ''}
+                            ${property.size ? `<div class="feature-item"><strong>${property.size}</strong><span>${property.size_unit || 'sqm'}</span></div>` : ''}
+                        </div>
+                        
+                        ${description ? `<p class="property-description">${escapeHtml(description)}</p>` : ''}
+                        
+                        ${amenities.length > 0 ? `
+                        <div class="property-amenities">
+                            <span class="amenities-label">Key Amenities</span>
+                            <ul class="amenities-list">
+                                ${amenities.slice(0, 3).map(amenity => `<li>${escapeHtml(amenity)}</li>`).join('')}
+                                ${amenities.length > 3 ? `<li>+${amenities.length - 3} more</li>` : ''}
+                            </ul>
+                        </div>
+                        ` : ''}
+                        
+                        <div class="property-footer">
+                            <span class="property-price">${formatPrice(property.price)}</span>
+                            <a href="/property-detail.html?id=${property.id}" class="view-btn">View Details →</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+    
+    function updateResultsCount() {
+        const countEl = document.getElementById('results-count');
+        countEl.textContent = `Showing ${filteredProperties.length} premium ${filteredProperties.length === 1 ? 'property' : 'properties'}`;
+    }
+    
+    function applyFilters() {
+        const search = document.getElementById('search-input').value.toLowerCase().trim();
+        const type = document.getElementById('type-filter').value;
+        const bedrooms = document.getElementById('bedrooms-filter').value;
+        const location = document.getElementById('location-filter').value.toLowerCase().trim();
+        const minPrice = parseInt(document.getElementById('min-price').value) || 0;
+        const maxPrice = parseInt(document.getElementById('max-price').value) || Infinity;
+        
+        filteredProperties = allProperties.filter(property => {
+            const matchesSearch = !search || 
+                property.title?.toLowerCase().includes(search) ||
+                property.description?.toLowerCase().includes(search) ||
+                property.location?.toLowerCase().includes(search);
+            
+            const matchesType = !type || property.property_type === type;
+            const matchesBedrooms = !bedrooms || (bedrooms === '4' ? property.bedrooms >= 4 : property.bedrooms == bedrooms);
+            const matchesLocation = !location || property.location?.toLowerCase().includes(location);
+            const matchesPrice = property.price >= minPrice && property.price <= maxPrice;
+            
+            return matchesSearch && matchesType && matchesBedrooms && matchesLocation && matchesPrice;
+        });
+        
+        renderProperties();
+        updateResultsCount();
+    }
+    
+    function clearFilters() {
+        document.getElementById('search-input').value = '';
+        document.getElementById('type-filter').value = '';
+        document.getElementById('bedrooms-filter').value = '';
+        document.getElementById('location-filter').value = '';
+        document.getElementById('min-price').value = '';
+        document.getElementById('max-price').value = '';
+        applyFilters();
+    }
+    
+    function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+    
+    function setupEventListeners() {
+        document.getElementById('search-btn').addEventListener('click', applyFilters);
+        document.getElementById('search-input').addEventListener('keyup', debounce(applyFilters, 400));
+        document.getElementById('type-filter').addEventListener('change', applyFilters);
+        document.getElementById('bedrooms-filter').addEventListener('change', applyFilters);
+        document.getElementById('location-filter').addEventListener('keyup', debounce(applyFilters, 400));
+        document.getElementById('min-price').addEventListener('change', applyFilters);
+        document.getElementById('max-price').addEventListener('change', applyFilters);
+        document.getElementById('clear-filters').addEventListener('click', clearFilters);
+        
+        // Contact form
+        document.getElementById('contact-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            try {
+                const { error } = await supabase.from('inquiries').insert([{
+                    name: formData.get('name'),
+                    email: formData.get('email'),
+                    phone: formData.get('phone'),
+                    message: formData.get('message'),
+                    status: 'New'
+                }]);
+                if (error) throw error;
+                alert('Thank you! We will contact you soon.');
+                e.target.reset();
+                document.getElementById('contact-modal').close();
+            } catch (err) {
+                alert('Error submitting form. Please try again.');
+            }
+        });
+        
+        // Mobile menu
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+        mobileBtn?.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileBtn.classList.toggle('active');
+        });
+    }
+    
+    loadProperties();
+    setupEventListeners();
+</script>
+</body>
+</html>

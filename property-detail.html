@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Think Tank | Modern Property Details</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2L4 10V30H28V10L16 2Z' stroke='%236F4E37' stroke-width='1.5' fill='none'/%3E%3Cpath d='M10 18V30M22 18V30M16 8V20' stroke='%236F4E37' stroke-width='1.5'/%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* modern glass + subtle gradient background */
+        .bg-soft {
+            background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* header + footer consistency */
+        .main-header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(139, 115, 85, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        /* property detail section */
+        .property-detail {
+            padding: 2.5rem 0 4rem;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(139, 115, 85, 0.3);
+            padding: 0.6rem 1.5rem;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #2b2b2b;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .back-btn:hover {
+            background: white;
+            border-color: #8b7355;
+            transform: translateX(-4px);
+            box-shadow: 0 8px 18px rgba(139, 115, 85, 0.1);
+            color: #8b7355;
+        }
+
+        /* 2 column grid refined */
+        .property-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.9fr;
+            gap: 2.5rem;
+            margin: 2rem 0 3rem;
+        }
+
+        /* gallery modern */
+        .property-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .main-image {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            border-radius: 28px;
+            overflow: hidden;
+            background: #e2e8f0;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .main-image:hover img {
+            transform: scale(1.02);
+        }
+
+        .gallery-thumbnails {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .thumb-img {
+            width: 85px;
+            height: 85px;
+            border-radius: 18px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .thumb-img:hover {
+            transform: translateY(-3px);
+            border-color: #8b7355;
+            box-shadow: 0 12px 20px -10px rgba(0,0,0,0.15);
+        }
+
+        .thumb-active {
+            border-color: #8b7355;
+            box-shadow: 0 8px 18px rgba(139,115,85,0.2);
+        }
+
+        /* details card style */
+        .property-details {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            border-radius: 32px;
+            padding: 1.8rem 2rem;
+            border: 1px solid rgba(255,255,255,0.7);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+            transition: all 0.2s;
+        }
+
+        .property-title {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #1e293b, #334155);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .property-location {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: #475569;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        
+        .property-location svg {
+            color: #8b7355;
+            flex-shrink: 0;
+        }
+
+        .property-price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #8b7355;
+            margin: 0.75rem 0 1rem;
+            letter-spacing: -0.01em;
+        }
+
+        .property-meta {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            background: #f8fafd;
+            border-radius: 24px;
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+            border: 1px solid #eef2f6;
+        }
+
+        .meta-item {
+            text-align: center;
+        }
+
+        .meta-item strong {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .meta-item span {
+            font-size: 0.8rem;
+            color: #64748b;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .property-description h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .property-description p {
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        /* agent card redesigned */
+        .agent-section {
+            margin: 1.5rem 0;
+        }
+
+        .agent-card {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            background: linear-gradient(115deg, #ffffff 0%, #fefcf9 100%);
+            border-radius: 28px;
+            padding: 1rem 1.5rem;
+            border: 1px solid #e9edf2;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+        }
+
+        .agent-photo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #8b7355;
+            background: #e8e0d8;
+        }
+
+        .agent-info h4 {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .agent-position {
+            font-size: 0.8rem;
+            color: #8b7355;
+            font-weight: 500;
+        }
+        .agent-links {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 6px;
+        }
+        .agent-link {
+            font-size: 0.8rem;
+            color: #475569;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .agent-link:hover {
+            color: #8b7355;
+        }
+
+        /* action buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .whatsapp-btn, .inquiry-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 0.9rem 0;
+            border-radius: 60px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-size: 0.95rem;
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366 0%, #20b859 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(37,211,102,0.2);
+        }
+        .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(37,211,102,0.3);
+            background: linear-gradient(135deg, #20b859 0%, #1fa051 100%);
+        }
+        .inquiry-btn {
+            background: linear-gradient(135deg, #8b7355 0%, #6b5740 100%);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 12px rgba(139, 115, 85, 0.2);
+        }
+        .inquiry-btn:hover {
+            background: linear-gradient(135deg, #6b5740 0%, #5a4631 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(139, 115, 85, 0.3);
+        }
+
+        /* map section simplified but elegant */
+        .property-map-section {
+            margin: 2rem 0 2rem;
+            background: #eef2f6;
+            border-radius: 32px;
+            height: 280px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%2394a3b8" width="48" height="48"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 60px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5), 0 8px 20px rgba(0,0,0,0.05);
+        }
+        .map-overlay {
+            background: rgba(15,23,42,0.35);
+            backdrop-filter: blur(4px);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .inquiry-form-section {
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 2.2rem;
+            margin-top: 2.5rem;
+            border: 1px solid rgba(255,255,255,0.7);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+        }
+        .inquiry-form-section h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            color: #2b2b2b;
+        }
+        .inquiry-form {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 1.2rem;
+        }
+        .inquiry-form textarea {
+            grid-column: span 2;
+        }
+        .inquiry-form input, .inquiry-form textarea {
+            padding: 0.95rem 1.1rem;
+            border-radius: 28px;
+            border: 1.5px solid #e8e0d8;
+            background: rgba(255,255,255,0.95);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            color: #2b2b2b;
+        }
+        .inquiry-form input::placeholder, .inquiry-form textarea::placeholder {
+            color: #a8a397;
+        }
+        .inquiry-form input:focus, .inquiry-form textarea:focus {
+            outline: none;
+            border-color: #8b7355;
+            background: rgba(255,255,255,0.99);
+            box-shadow: 0 0 0 4px rgba(139, 115, 85, 0.12);
+        }
+        .submit-btn {
+            background: linear-gradient(135deg, #8b7355 0%, #6b5740 100%);
+            color: white;
+            border: none;
+            padding: 0.95rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            grid-column: span 2;
+            box-shadow: 0 6px 16px rgba(139, 115, 85, 0.2);
+        }
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #6b5740 0%, #5a4631 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(139, 115, 85, 0.3);
+        }
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* footer modern */
+        .footer {
+            background: #2b2b2b;
+            color: #e8e0d8;
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+            border-radius: 36px 36px 0 0;
+        }
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+        }
+        .footer-column h4 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #f1f5f9;
+        }
+        .footer-column ul {
+            list-style: none;
+        }
+        .footer-column li, .footer-column a {
+            color: #cbd5e1;
+            text-decoration: none;
+            line-height: 1.8;
+            transition: color 0.2s;
+        }
+        .footer-column a:hover {
+            color: #8b7355;
+        }
+        .footer-logo svg {
+            color: #8b7355;
+        }
+        .footer-logo p {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        /* modal */
+        .contact-modal {
+            border: none;
+            border-radius: 32px;
+            padding: 1.8rem;
+            max-width: 450px;
+            width: 90%;
+            backdrop-filter: blur(20px);
+            background: rgba(255,255,255,0.96);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+        }
+        .contact-modal::backdrop {
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+        }
+        .modal-close {
+            float: right;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #8b7355;
+        }
+        .contact-modal h3 {
+            color: #2b2b2b;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        .contact-modal input {
+            width: 100%;
+            margin: 0.5rem 0;
+            padding: 0.85rem;
+            border-radius: 28px;
+            border: 1.5px solid #e8e0d8;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+        .contact-modal input:focus {
+            outline: none;
+            border-color: #8b7355;
+            box-shadow: 0 0 0 4px rgba(139, 115, 85, 0.12);
+        }
+
+        @media (max-width: 900px) {
+            .property-grid {
+                grid-template-columns: 1fr;
+                gap: 1.8rem;
+            }
+            .inquiry-form {
+                grid-template-columns: 1fr;
+            }
+            .inquiry-form textarea, .submit-btn {
+                grid-column: span 1;
+            }
+            .property-meta {
+                grid-template-columns: repeat(2,1fr);
+            }
+            .container {
+                padding: 0 1.2rem;
+            }
+        }
+        @media (max-width: 550px) {
+            .property-title {
+                font-size: 1.6rem;
+            }
+            .property-price {
+                font-size: 1.6rem;
+            }
+            .action-buttons {
+                flex-direction: column;
+            }
+            .agent-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        .loader-text {
+            text-align: center;
+            padding: 3rem;
+        }
+    </style>
+</head>
+<body class="bg-soft">
+    <div class="main-header" style="padding: 0.8rem 0;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="font-weight: 700; font-size: 1.4rem; letter-spacing: -0.3px;">THINK TANK</div>
+            <div style="display: flex; gap: 1.5rem;">
+                <a href="/index.html" style="text-decoration: none; color: #1e293b;">Home</a>
+                <a href="/properties.html" style="text-decoration: none; color: #1e293b;">Properties</a>
+            </div>
+        </div>
+    </div>
+
+    <section class="property-detail">
+        <div class="container">
+            <div class="property-header">
+                <button onclick="history.back()" class="back-btn">← Back to properties</button>
+            </div>
+
+            <div class="property-grid" id="property-grid-container">
+                <!-- dynamic content via JS -->
+            </div>
+
+            <!-- Map section -->
+            <div class="property-map-section" id="map-section">
+                <div class="map-overlay">📍 Prime location • map integration ready</div>
+            </div>
+
+            <!-- Inquiry Form -->
+            <section class="inquiry-form-section">
+                <h3>Interested in this property?</h3>
+                <form id="inquiry-form" class="inquiry-form">
+                    <input type="text" name="name" placeholder="Your full name" required>
+                    <input type="email" name="email" placeholder="Email address" required>
+                    <input type="tel" name="phone" placeholder="Phone number">
+                    <textarea name="message" placeholder="Tell us what you're looking for..." rows="3"></textarea>
+                    <button type="submit" class="submit-btn">Send inquiry →</button>
+                </form>
+            </section>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul><li><a href="/index.html">Home</a></li><li><a href="/properties.html">Properties</a></li><li><a href="/admin.html">Admin</a></li></ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contact</h4>
+                <ul><li><a href="tel:+1234567890">+1 (234) 567-890</a></li><li><a href="mailto:info@thinktank.com">info@thinktank.com</a></li><li>123 Architecture Ave, City</li></ul>
+            </div>
+            <div class="footer-column">
+                <h4>Social</h4>
+                <ul><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li></ul>
+            </div>
+            <div class="footer-logo">
+                <svg width="40" height="40" viewBox="0 0 32 32" fill="none"><path d="M16 2L4 10V30H28V10L16 2Z" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M10 18V30M22 18V30M16 8V20" stroke="currentColor" stroke-width="1.5"/></svg>
+                <p>© 2025 Think Tank. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <dialog id="contact-modal" class="contact-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="document.getElementById('contact-modal').close()">×</button>
+            <h3>Request a call</h3>
+            <form id="contact-form">
+                <input type="text" placeholder="Name" required style="width:100%; margin: 0.5rem 0; padding: 0.7rem; border-radius: 50px; border:1px solid #ccc;">
+                <input type="email" placeholder="Email" required style="width:100%; margin: 0.5rem 0; padding: 0.7rem; border-radius: 50px;">
+                <button type="submit" class="submit-btn" style="margin-top: 1rem;">Schedule</button>
+            </form>
+        </div>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+        const supabaseUrl = 'https://rejpjrtfilmtbloscrmw.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJlanBqcnRmaWxtdGJsb3Njcm13Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0NjY3NDAsImV4cCI6MjA5NjA0Mjc0MH0.aXfVsTxX__eyROcym9P4QNFFH0QAtpdvXF0_AG5EUqw';
+        const supabase = createClient(supabaseUrl, supabaseKey);
+
+        let currentProperty = null;
+
+        function getQueryParam(param) {
+            return new URLSearchParams(window.location.search).get(param);
+        }
+
+        function formatPrice(price) {
+            return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(price || 0);
+        }
+
+        async function renderUI() {
+            const container = document.getElementById('property-grid-container');
+            if (!container) return;
+            const propertyId = getQueryParam('id');
+            if (!propertyId) {
+                window.location.href = '/properties.html';
+                return;
+            }
+
+            try {
+                const { data, error } = await supabase.from('properties').select('*, agents(id, name, phone, email, agent_image_url, position, bio)').eq('id', propertyId).single();
+                if (error || !data) throw new Error('Property not found');
+                currentProperty = data;
+                
+                // images array
+                let images = [];
+                if (currentProperty.images && Array.isArray(currentProperty.images) && currentProperty.images.length) images = currentProperty.images;
+                else if (currentProperty.image_url) images = [currentProperty.image_url];
+                if (!images.length) images = ['/assets/placeholder.jpg'];
+
+                const agent = currentProperty.agents || { name: 'Luxury Estates Team', agent_image_url: '', position: 'Senior Advisor', phone: '+1 (234) 567-890', email: 'hello@thinktank.com', whatsapp: '+1234567890' };
+
+                const thumbnailsHtml = images.map((img, idx) => `
+                    <img src="${img}" class="thumb-img" data-img="${img}" alt="thumb" onerror="this.src='/assets/placeholder.jpg'">
+                `).join('');
+
+                const metaHtml = `
+                    <div class="meta-item"><strong>${currentProperty.bedrooms || '—'}</strong><span>Bedrooms</span></div>
+                    <div class="meta-item"><strong>${currentProperty.bathrooms || '—'}</strong><span>Bathrooms</span></div>
+                    <div class="meta-item"><strong>${currentProperty.size || '—'}</strong><span>${currentProperty.size_unit || 'sq ft'}</span></div>
+                    <div class="meta-item"><strong>${currentProperty.property_type || 'Villa'}</strong><span>Type</span></div>
+                `;
+
+                container.innerHTML = `
+                    <div class="property-gallery">
+                        <div class="main-image"><img id="main-image" src="${images[0]}" alt="Property" onerror="this.src='/assets/placeholder.jpg'"></div>
+                        <div class="gallery-thumbnails" id="thumbnails-list">${thumbnailsHtml}</div>
+                    </div>
+                    <div class="property-details">
+                        <h1 class="property-title">${escapeHtml(currentProperty.title || 'Premium Estate')}</h1>
+                        <div class="property-location">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            ${escapeHtml(currentProperty.location || 'Downtown, City')}
+                        </div>
+                        <div class="property-price">${formatPrice(currentProperty.price)}</div>
+                        <div class="property-meta">${metaHtml}</div>
+                        <div class="property-description"><h3>About this property</h3><p>${escapeHtml(currentProperty.description || 'Experience modern living at its finest. This property features elegant design and premium amenities.')}</p></div>
+                        <div class="agent-section">
+                            <div class="agent-card">
+                                ${agent.agent_image_url ? `<img src="${agent.agent_image_url}" class="agent-photo" onerror="this.style.display='none'">` : `<div class="agent-photo" style="background:#e8e0d8; display:flex; align-items:center; justify-content:center;">👤</div>`}
+                                <div class="agent-info">
+                                    <h4>${escapeHtml(agent.name)}</h4>
+                                    <p class="agent-position">${escapeHtml(agent.position || 'Property Specialist')}</p>
+                                    <div class="agent-links">
+                                        ${agent.phone ? `<a href="tel:${agent.phone}" class="agent-link">📞 ${agent.phone}</a>` : ''}
+                                        ${agent.email ? `<a href="mailto:${agent.email}" class="agent-link">✉️ Email</a>` : ''}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="action-buttons">
+                            <button id="whatsapp-btn" class="whatsapp-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg> WhatsApp</button>
+                            <button id="inquiry-btn" class="inquiry-btn">📋 Request Information</button>
+                        </div>
+                    </div>
+                `;
+
+                // thumbnail gallery click
+                document.querySelectorAll('.thumb-img').forEach(thumb => {
+                    thumb.addEventListener('click', (e) => {
+                        const newSrc = thumb.getAttribute('data-img') || thumb.src;
+                        document.getElementById('main-image').src = newSrc;
+                        document.querySelectorAll('.thumb-img').forEach(t => t.classList.remove('thumb-active'));
+                        thumb.classList.add('thumb-active');
+                    });
+                    if (thumb.src === images[0]) thumb.classList.add('thumb-active');
+                });
+
+                // attach event listeners after render
+                attachEvents();
+            } catch (err) {
+                console.error(err);
+                container.innerHTML = `<div style="text-align:center; padding:3rem;">⚠️ Property not found. <a href="/properties.html">Browse listings →</a></div>`;
+            }
+        }
+
+        function attachEvents() {
+            if (!currentProperty) return;
+            const whatsBtn = document.getElementById('whatsapp-btn');
+            if (whatsBtn) {
+                whatsBtn.addEventListener('click', () => {
+                    const msg = `Hello, I'm interested in "${currentProperty.title}" priced at ${formatPrice(currentProperty.price)}. Could you share more details?`;
+                    window.open(`https://wa.me/+1234567890?text=${encodeURIComponent(msg)}`, '_blank');
+                });
+            }
+            const inquiryBtn = document.getElementById('inquiry-btn');
+            if (inquiryBtn) {
+                inquiryBtn.addEventListener('click', () => {
+                    document.querySelector('.inquiry-form-section')?.scrollIntoView({ behavior: 'smooth' });
+                });
+            }
+
+            const inquiryForm = document.getElementById('inquiry-form');
+            if (inquiryForm) {
+                inquiryForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const formData = new FormData(inquiryForm);
+                    const payload = {
+                        name: formData.get('name'),
+                        email: formData.get('email'),
+                        phone: formData.get('phone'),
+                        message: formData.get('message'),
+                        property_id: currentProperty.id,
+                        created_at: new Date()
+                    };
+                    try {
+                        const { error } = await supabase.from('inquiries').insert(payload);
+                        if (error) throw error;
+                        alert('✅ Inquiry sent! Our team will contact you shortly.');
+                        inquiryForm.reset();
+                    } catch (err) {
+                        alert('⚠️ Could not submit. Please try again later.');
+                    }
+                });
+            }
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        renderUI();
+    </script>
+</body>
+</html>

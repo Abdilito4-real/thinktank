@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Think Tank - Premium Home Building & Real Estate</title>
+    <meta name="description" content="Discover premium properties and custom home designs with Think Tank. Premium architectural solutions from concept to completion.">
+    <meta name="og:title" content="Think Tank - Premium Home Building & Real Estate">
+    <meta name="og:description" content="Premium home building and real estate solutions.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2L4 10V30H28V10L16 2Z' stroke='%236F4E37' stroke-width='1.5' fill='none'/><path d='M10 18V30M22 18V30M16 8V20' stroke='%236F4E37' stroke-width='1.5'/></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="property-detail.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <path d="M16 2L4 10V30H28V10L16 2Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                    <path d="M10 18V30M22 18V30M16 8V20" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+                <span>Think Tank</span>
+            </div>
+            
+            <div class="nav-banner">
+                <ul id="nav-menu" class="nav-menu">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#properties" class="nav-link">Properties</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+
+            <button class="cta-button" onclick="document.getElementById('contact-modal').showModal()">Book a Call</button>
+            
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container about-content">
+            <div class="about-text">
+                <h2 class="section-title">About Think Tank</h2>
+                <p class="about-description">We blend architecture, spatial intelligence, and modern materials to create homes that feel elegant yet effortless. Each project is tailored to the client's lifestyle and delivered with clarity from concept through completion.</p>
+                <div class="about-highlight">
+                    <p class="highlight-text">Our process is transparent, design-led, and built around sustainable quality and exceptional delivery.</p>
+                </div>
+            </div>
+            <div class="about-features">
+                <div class="feature-card">
+                    <h3>Design-led homes</h3>
+                    <p>Custom solutions grounded in simplicity, material warmth, and refined living experiences.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Full project management</h3>
+                    <p>Every phase is managed with attention, communication, and trusted craft.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Client-first service</h3>
+                    <p>Clear timelines, responsive collaboration, and a focused delivery approach.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest Projects Section -->
+    <section class="latest-projects" id="properties">
+        <div class="container">
+            <h2 class="section-title">Latest Project</h2>
+            
+            <div class="projects-grid" id="featured-properties">
+                <!-- Dynamically loaded featured properties -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">What We Offer?</h2>
+            
+            <div class="services-list">
+                <div class="service-card">
+                    <div class="service-card-image">
+                        <img src="/custom.jpg" alt="Custom Home Design">
+                    </div>
+                    <div class="service-card-content">
+                        <h3 class="service-title">Custom Home Design</h3>
+                        <p class="service-description">
+                            We build homes designed for modern comfort. Based on your vision and tailored to your needs.
+                        </p>
+                        <a href="#contact" class="explore-link">Explore More →</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-card-image">
+                        <img src="project.jpg">
+                    </div>
+                    <div class="service-card-content">
+                        <h3 class="service-title">Project Management</h3>
+                        <p class="service-description">
+                            Professional project management throughout your entire build journey. Expert coordination every step forward.
+                        </p>
+                        <a href="#contact" class="explore-link">Explore More →</a>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-card-image">
+                        <img src="interior.jpg" alt="Interior Design">
+                    </div>
+                    <div class="service-card-content">
+                        <h3 class="service-title">Interior Design</h3>
+                        <p class="service-description">
+                            Where function meets aesthetics. Curated interiors that create spaces people love to inhabit.
+                        </p>
+                        <a href="#contact" class="explore-link">Explore More →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Why homeowners and developers choose Think Tank?</h2>
+            
+            <div class="testimonials-grid" id="testimonials-list">
+                <!-- Dynamically loaded testimonials -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="cta-content">
+            <h2 class="cta-title">Ready to Build? Let's Talk.</h2>
+            <p class="cta-description">Let's discuss your vision and turn it into reality.</p>
+            <button class="cta-button cta-button-large" onclick="document.getElementById('contact-modal').showModal()">
+                Get in Touch →
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/index.html">Home</a></li>
+                    <li><a href="/properties.html">Properties</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="/admin.html">Admin</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:+1234567890">+1 (234) 567-890</a></li>
+                    <li><a href="mailto:info@thinktank.com">info@thinktank.com</a></li>
+                    <li>123 Architecture Ave, City, State 12345</li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-logo">
+                <svg width="40" height="40" viewBox="0 0 32 32" fill="none">
+                    <path d="M16 2L4 10V30H28V10L16 2Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                    <path d="M10 18V30M22 18V30M16 8V20" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+                <p>&copy; 2025 Think Tank. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Modal -->
+    <dialog id="contact-modal" class="contact-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="document.getElementById('contact-modal').close()">×</button>
+            <h3>Schedule a Call</h3>
+            <form id="contact-form" class="contact-form">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <input type="tel" name="phone" placeholder="Your Phone">
+                <textarea name="message" placeholder="Your Message" rows="4"></textarea>
+                <button type="submit" class="submit-btn">Schedule Call</button>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="mobile-menu.js" defer></script>
+    <script type="module" src="main.js" defer></script>
+</body>
+</html>

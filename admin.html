@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Think Tank</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2L4 10V30H28V10L16 2Z' stroke='%236F4E37' stroke-width='1.5' fill='none'/><path d='M10 18V30M22 18V30M16 8V20' stroke='%236F4E37' stroke-width='1.5'/></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f7fb;
+            color: #1a1f2e;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap');
+
+        .auth-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(145deg, #f5f7fb 0%, #eef2f6 100%);
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            padding: 2.5rem;
+            border-radius: 28px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 440px;
+            border: 1.5px solid rgba(255, 255, 255, 0.5);
+            animation: slideUp 0.5s ease;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 251, 255, 0.85) 100%);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-header h1 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2d3e50 0%, #1a2a3a 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-header p {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #2d3e50;
+            letter-spacing: 0.3px;
+        }
+
+        .login-form input {
+            padding: 0.875rem 1rem;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+            background: #ffffff;
+        }
+
+        .login-form input:focus {
+            outline: none;
+            border-color: #8b7355;
+            box-shadow: 0 0 0 4px rgba(139, 115, 85, 0.1);
+        }
+
+        .auth-note {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-top: 1.5rem;
+        }
+
+        .admin-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+            background: #f5f7fb;
+        }
+
+        .admin-sidebar {
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            color: #e2e8f0;
+            padding: 2rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            border-right: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .admin-sidebar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .admin-sidebar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .admin-sidebar::-webkit-scrollbar-thumb {
+            background: rgba(139, 115, 85, 0.5);
+            border-radius: 4px;
+        }
+
+        .admin-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+        }
+
+        .admin-logo svg {
+            width: 32px;
+            height: 32px;
+            color: #c9b59d;
+        }
+
+        .admin-logo span {
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .admin-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            flex: 1;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            text-align: left;
+            padding: 0.875rem 1rem;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            font-weight: 500;
+            width: 100%;
+        }
+
+        .nav-item svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            transition: stroke 0.2s;
+        }
+
+        .nav-item:hover {
+            background: rgba(139, 115, 85, 0.15);
+            color: #e2e8f0;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(95deg, #8b7355 0%, #6b5740 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(107, 87, 64, 0.25);
+        }
+
+        .nav-item.active svg {
+            stroke: white;
+        }
+
+        .logout-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            background: rgba(220, 38, 38, 0.1);
+            border: 1px solid rgba(220, 38, 38, 0.2);
+            color: #f87171;
+            padding: 0.875rem 1rem;
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+
+        .logout-btn:hover {
+            background: rgba(220, 38, 38, 0.2);
+            border-color: rgba(220, 38, 38, 0.4);
+            color: #fecaca;
+        }
+
+        .admin-main {
+            padding: 2rem;
+            overflow-y: auto;
+            max-height: 100vh;
+        }
+
+        .admin-section {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            padding: 2rem;
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            border: 1.5px solid rgba(255, 255, 255, 0.6);
+            animation: fadeIn 0.35s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 0.35rem;
+        }
+
+        .section-title p {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.8) 0%, rgba(248, 251, 255, 0.6) 100%);
+            backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(255, 255, 255, 0.6);
+            padding: 1.5rem;
+            border-radius: 20px;
+            transition: all 0.3s;
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #8b7355 0%, #6b5740 100%);
+            border-radius: 20px 0 0 20px;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+            border-color: #e2e8f0;
+        }
+
+        .stat-icon {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, #f5f0eb 0%, #ede6df 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .stat-icon svg {
+            width: 26px;
+            height: 26px;
+            color: #8b7355;
+            stroke-width: 1.8;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.2;
+        }
+
+        .admin-form {
+            background: rgba(250, 252, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            padding: 1.75rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+        }
+
+        .admin-form h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid rgba(139, 115, 85, 0.1);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #334155;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-form input,
+        .admin-form select,
+        .admin-form textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1.5px solid rgba(226, 232, 240, 0.7);
+            border-radius: 14px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .admin-form input::placeholder,
+        .admin-form textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        .admin-form input:focus,
+        .admin-form select:focus,
+        .admin-form textarea:focus {
+            outline: none;
+            border-color: #8b7355;
+            box-shadow: 0 0 0 4px rgba(139, 115, 85, 0.12);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .checkbox-group {
+            flex-direction: row;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #8b7355;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.7rem 1.4rem;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(105deg, #8b7355 0%, #6b5740 100%);
+            color: white;
+            box-shadow: 0 2px 6px rgba(107, 87, 64, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(107, 87, 64, 0.25);
+            filter: brightness(1.02);
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background: #fee2e2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        .btn-danger:hover {
+            background: #fecaca;
+            color: #b91c1c;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.75rem;
+            border-radius: 30px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 20px;
+            border: 1.5px solid rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        thead {
+            background: linear-gradient(90deg, rgba(139, 115, 85, 0.05) 0%, rgba(107, 87, 64, 0.05) 100%);
+            border-bottom: 1.5px solid rgba(139, 115, 85, 0.1);
+        }
+
+        th {
+            padding: 1rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #334155;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        td {
+            padding: 1rem 1rem;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+            color: #475569;
+        }
+
+        tr:hover {
+            background: rgba(248, 251, 255, 0.8);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .toast-message {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #1e293b;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            z-index: 1000;
+            animation: slideInRight 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .admin-container {
+                grid-template-columns: 1fr;
+            }
+            .admin-sidebar {
+                flex-direction: row;
+                flex-wrap: wrap;
+                height: auto;
+                padding: 1rem;
+                gap: 1rem;
+                position: relative;
+            }
+            .admin-logo {
+                width: 100%;
+                border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+                padding-bottom: 1rem;
+            }
+            .admin-nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+                width: 100%;
+            }
+            .nav-item {
+                flex: 1;
+                min-width: 120px;
+            }
+            .logout-btn {
+                margin-top: 0;
+                width: 100%;
+            }
+            .admin-main {
+                padding: 1rem;
+                max-height: 100vh;
+            }
+            .dashboard-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+            .stat-card {
+                padding: 1rem;
+            }
+            .stat-number {
+                font-size: 1.75rem;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-title h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .admin-form {
+                padding: 1.25rem;
+            }
+            .form-grid {
+                gap: 1rem;
+            }
+            .btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.8rem;
+            }
+            .stat-card {
+                padding: 0.75rem;
+            }
+            .stat-label {
+                font-size: 0.7rem;
+            }
+            .stat-number {
+                font-size: 1.5rem;
+            }
+        }
+
+        .image-upload-group {
+            position: relative;
+            grid-column: 1 / -1;
+        }
+
+        .image-upload-input {
+            display: none;
+        }
+
+        .image-upload-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 160px;
+            border: 2px dashed rgba(139, 115, 85, 0.3);
+            border-radius: 14px;
+            background: rgba(245, 240, 235, 0.5);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .image-upload-label:hover {
+            border-color: #8b7355;
+            background: rgba(245, 240, 235, 0.8);
+            color: #8b7355;
+        }
+
+        .image-upload-label.dragging {
+            border-color: #8b7355;
+            background: rgba(139, 115, 85, 0.1);
+        }
+
+        .image-preview-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .image-preview-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            background: rgba(248, 251, 255, 0.7);
+            border: 1px solid rgba(226, 232, 240, 0.7);
+        }
+
+        .image-preview-item img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+        }
+
+        .image-remove-btn {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background: rgba(220, 38, 38, 0.9);
+            color: white;
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .image-remove-btn:hover {
+            background: rgba(220, 38, 38, 1);
+            transform: scale(1.1);
+        }
+
+        .success-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .error-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .field-error {
+            color: #dc2626;
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+        }
+
+        .field-success {
+            color: #10b981;
+            font-size: 0.8rem;
+            margin-top: 0.25rem;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div class="admin-container" id="adminContainer" style="display: none;">
+    <aside class="admin-sidebar">
+        <div class="admin-logo">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <path d="M16 2L4 10V30H28V10L16 2Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+                <path d="M10 18V30M22 18V30M16 8V20" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span>Think Tank</span>
+        </div>
+        <nav class="admin-nav">
+            <button class="nav-item active" data-page="dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                <span>Dashboard</span>
+            </button>
+            <button class="nav-item" data-page="properties">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <span>Properties</span>
+            </button>
+            <button class="nav-item" data-page="inquiries">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Inquiries</span>
+            </button>
+            <button class="nav-item" data-page="agents">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <span>Agents</span>
+            </button>
+            <button class="nav-item" data-page="testimonials">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <polygon points="12 2 15.09 10.26 24 10.5 17.42 16.92 19.79 25.54 12 20.01 4.21 25.54 6.58 16.92 0 10.5 8.91 10.26"></polygon>
+                </svg>
+                <span>Testimonials</span>
+            </button>
+        </nav>
+        <button id="logoutBtn" class="logout-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+            <span>Logout</span>
+        </button>
+    </aside>
+
+    <main class="admin-main">
+        <div id="dashboardSection" class="admin-section">
+            <div class="section-title"><h2>Dashboard</h2><p>Platform performance overview</p></div>
+            <div class="dashboard-grid" id="dashboardStats"></div>
+        </div>
+        <div id="propertiesSection" class="admin-section" style="display:none;">
+            <div class="section-title"><h2>Manage Properties</h2><p>Add, edit or remove property listings</p></div>
+            <div class="section-actions"><button class="btn btn-primary" id="showPropertyFormBtn">+ Add Property</button></div>
+            <form id="propertyForm" class="admin-form" style="display:none;">
+                <h3>Property Information</h3>
+                <div class="form-grid">
+                    <div class="form-group"><label>Title</label><input type="text" id="propTitle" placeholder="Property name" required></div>
+                    <div class="form-group"><label>Location</label><input type="text" id="propLocation" placeholder="City/Area" required></div>
+                    <div class="form-group"><label>Type</label>
+                        <select id="propType">
+                            <option value="">Select Type</option>
+                            <option value="Residential">Residential</option>
+                            <option value="Commercial">Commercial</option>
+                            <option value="Land">Land</option>
+                            <option value="Mixed-Use">Mixed-Use</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Price</label><input type="number" id="propPrice" placeholder="0.00" required></div>
+                    <div class="form-group"><label>Bedrooms</label><input type="number" id="propBedrooms" placeholder="0"></div>
+                    <div class="form-group"><label>Bathrooms</label><input type="number" id="propBathrooms" placeholder="0"></div>
+                    <div class="form-group full-width"><label>Full Address</label><input type="text" id="propAddress" placeholder="Complete address"></div>
+                    <div class="form-group full-width"><label>Description</label><textarea id="propDescription" rows="3" placeholder="Property details and features"></textarea></div>
+                    <div class="form-group image-upload-group">
+                        <label for="propImages" class="image-upload-label">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 8px;">
+                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                                <circle cx="12" cy="13" r="4"></circle>
+                            </svg>
+                            <span>Click or drag images here</span>
+                        </label>
+                        <input type="file" id="propImages" class="image-upload-input" multiple accept="image/*">
+                        <div id="propImagesPreview" class="image-preview-container"></div>
+                    </div>
+                    <div class="checkbox-group" style="grid-column: 1 / -1;"><input type="checkbox" id="propFeatured"><label style="display: inline;">Featured Property</label></div>
+                </div>
+                <div class="form-actions"><button type="submit" class="btn btn-primary">Save Property</button><button type="button" class="btn btn-secondary" id="cancelPropertyBtn">Cancel</button></div>
+            </form>
+            <div id="propertiesList" class="table-wrapper"></div>
+        </div>
+        <div id="inquiriesSection" class="admin-section" style="display:none;">
+            <div class="section-title"><h2>Manage Inquiries</h2><p>Client messages and requests</p></div>
+            <div id="inquiriesList" class="table-wrapper"></div>
+        </div>
+        <div id="agentsSection" class="admin-section" style="display:none;">
+            <div class="section-title"><h2>Manage Agents</h2><p>Real estate professionals</p></div>
+            <div class="section-actions"><button class="btn btn-primary" id="showAgentFormBtn">+ Add Agent</button></div>
+            <form id="agentForm" class="admin-form" style="display:none;">
+                <h3>Agent Profile</h3>
+                <div class="form-grid">
+                    <div class="form-group"><label>Full Name</label><input type="text" id="agentName" required></div>
+                    <div class="form-group"><label>Email</label><input type="email" id="agentEmail"></div>
+                    <div class="form-group"><label>Phone</label><input type="text" id="agentPhone"></div>
+                    <div class="form-group"><label>Position</label><input type="text" id="agentPosition"></div>
+                </div>
+                <div class="form-group full-width"><label>Profile Picture</label>
+                    <label for="agentImage" class="image-upload-label" style="height: 150px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 8px;">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <span id="agentImageStatus">Click to upload profile picture</span>
+                    </label>
+                    <input type="file" id="agentImage" class="image-upload-input" accept="image/*" style="display:none;">
+                    <div id="agentImagePreview" class="image-preview-item" style="display:none; margin-top: 10px; position: relative;"></div>
+                </div>
+                <div class="form-group full-width"><label>Bio</label><textarea id="agentBio" rows="2"></textarea></div>
+                <div class="form-actions"><button type="submit" class="btn btn-primary">Save Agent</button><button type="button" class="btn btn-secondary" id="cancelAgentBtn">Cancel</button></div>
+            </form>
+            <div id="agentsList" class="table-wrapper"></div>
+        </div>
+        <div id="testimonialsSection" class="admin-section" style="display:none;">
+            <div class="section-title"><h2>Manage Testimonials</h2><p>Client feedback and reviews</p></div>
+            <div class="section-actions"><button class="btn btn-primary" id="showTestimonialFormBtn">+ Add Testimonial</button></div>
+            <form id="testimonialForm" class="admin-form" style="display:none;">
+                <h3>Client Review</h3>
+                <div class="form-grid">
+                    <div class="form-group"><label>Client Name</label><input type="text" id="clientName" required></div>
+                    <div class="form-group"><label>Rating</label>
+                        <select id="rating">
+                            <option value="5">5 Stars</option>
+                            <option value="4">4 Stars</option>
+                            <option value="3">3 Stars</option>
+                            <option value="2">2 Stars</option>
+                            <option value="1">1 Star</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group full-width"><label>Client Photo</label>
+                    <label for="testimonialImage" class="image-upload-label" style="height: 150px; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 8px;">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <span id="testimonialImageStatus">Click to upload client photo</span>
+                    </label>
+                    <input type="file" id="testimonialImage" class="image-upload-input" accept="image/*" style="display:none;">
+                    <div id="testimonialImagePreview" class="image-preview-item" style="display:none; margin-top: 10px; position: relative;"></div>
+                </div>
+                <div class="form-group full-width"><label>Comment</label><textarea id="clientComment" rows="3" required></textarea></div>
+                <div class="checkbox-group"><input type="checkbox" id="testimonialFeatured"><label>Featured Testimonial</label></div>
+                <div class="form-actions"><button type="submit" class="btn btn-primary">Save Review</button><button type="button" class="btn btn-secondary" id="cancelTestimonialBtn">Cancel</button></div>
+            </form>
+            <div id="testimonialsList" class="table-wrapper"></div>
+        </div>
+    </main>
+</div>
+
+<div id="authContainer" class="auth-container">
+    <div class="login-card">
+        <div class="login-header"><h1>Welcome Back</h1><p>Secure admin access</p></div>
+        <form id="loginFormElement" class="login-form">
+            <div class="form-group"><label>Email Address</label><input type="email" id="loginEmail" placeholder="admin@thinktank.com" required></div>
+            <div class="form-group"><label>Password</label><input type="password" id="loginPassword" placeholder="••••••••" required></div>
+            <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Sign In</button>
+        </form>
+        <p class="auth-note">Restricted to authorized administrators only</p>
+    </div>
+</div>
+
+<script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+    
+    const supabaseUrl = 'https://rejpjrtfilmtbloscrmw.supabase.co';
+    const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJlanBqcnRmaWxtdGJsb3Njcm13Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA0NjY3NDAsImV4cCI6MjA5NjA0Mjc0MH0.aXfVsTxX__eyROcym9P4QNFFH0QAtpdvXF0_AG5EUqw';
+    const supabase = createClient(supabaseUrl, supabaseKey);
+    
+    // Make supabase globally accessible for console debugging
+    window.supabase = supabase;
+    
+    let currentUser = null;
+    let editingPropId = null, editingAgentId = null, editingTestId = null;
+    let propImages = [];
+    
+    // Force logout on page refresh
+    window.addEventListener('beforeunload', async () => {
+        try {
+            await supabase.auth.signOut();
+        } catch(e) {
+            console.log('Logout on refresh:', e);
+        }
+    });
+    
+    function showToast(msg, type = 'default') {
+        let toast = document.querySelector('.toast-message');
+        if(toast) toast.remove();
+        let div = document.createElement('div');
+        div.className = 'toast-message';
+        div.style.background = type === 'success' ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)' : 
+                               type === 'error' ? 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)' : 
+                               '#1e293b';
+        div.innerText = msg;
+        document.body.appendChild(div);
+        setTimeout(() => div.remove(), 3500);
+    }
+    
+    function generateSlug(title) {
+        return title.toLowerCase().trim().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
+    }
+    
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+    
+    // Image upload handling
+    const propImagesInput = document.getElementById('propImages');
+    const propImagesLabel = document.querySelector('label[for="propImages"]');
+    
+    if(propImagesInput) {
+        propImagesInput.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            files.forEach(file => {
+                if(file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        propImages.push({
+                            file: file,
+                            preview: event.target.result
+                        });
+                        renderImagePreviews();
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    showToast('Please upload only image files', 'error');
+                }
+            });
+        });
+        
+        // Drag and drop
+        propImagesLabel.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            propImagesLabel.classList.add('dragging');
+        });
+        
+        propImagesLabel.addEventListener('dragleave', () => {
+            propImagesLabel.classList.remove('dragging');
+        });
+        
+        propImagesLabel.addEventListener('drop', (e) => {
+            e.preventDefault();
+            propImagesLabel.classList.remove('dragging');
+            const files = Array.from(e.dataTransfer.files);
+            const dataTransfer = new DataTransfer();
+            Array.from(propImagesInput.files).forEach(file => dataTransfer.items.add(file));
+            files.forEach(file => dataTransfer.items.add(file));
+            propImagesInput.files = dataTransfer.files;
+            
+            const event = new Event('change', { bubbles: true });
+            propImagesInput.dispatchEvent(event);
+        });
+    }
+    
+    function renderImagePreviews() {
+        const container = document.getElementById('propImagesPreview');
+        container.innerHTML = propImages.map((img, idx) => `
+            <div class="image-preview-item">
+                <img src="${img.preview}" alt="Preview">
+                <button type="button" class="image-remove-btn" onclick="window.removeImage(${idx})">×</button>
+            </div>
+        `).join('');
+    }
+    
+    window.removeImage = (idx) => {
+        propImages.splice(idx, 1);
+        renderImagePreviews();
+        showToast('Image removed', 'default');
+    };
+    
+    async function uploadImages(propertyId) {
+        if(propImages.length === 0) return [];
+        
+        const uploadedUrls = [];
+        const maxFileSize = 5 * 1024 * 1024; // 5MB
+        let successCount = 0;
+        let failureCount = 0;
+        
+        console.log(`Starting upload of ${propImages.length} images for property ${propertyId}`);
+        
+        for(let i = 0; i < propImages.length; i++) {
+            const img = propImages[i];
+            
+            // Validate file size
+            if(img.file.size > maxFileSize) {
+                console.warn(`Image ${i + 1} exceeds 5MB limit (${(img.file.size / 1024 / 1024).toFixed(2)}MB)`);
+                showToast(`Image ${i + 1} exceeds 5MB limit`, 'error');
+                failureCount++;
+                continue;
+            }
+            
+            try {
+                // Generate unique filename with proper extension
+                const ext = img.file.name.split('.').pop().toLowerCase();
+                const validExts = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
+                
+                if(!validExts.includes(ext)) {
+                    console.warn(`Image ${i + 1}: Invalid file type ${ext}`);
+                    showToast(`Image ${i + 1}: Invalid file type (.${ext})`, 'error');
+                    failureCount++;
+                    continue;
+                }
+                
+                const timestamp = Date.now();
+                const random = Math.random().toString(36).substring(7);
+                const fileName = `${propertyId}-${timestamp}-${random}-${i}.${ext}`;
+                
+                console.log(`⏳ Uploading image ${i + 1}/${propImages.length}: ${fileName}`);
+                showToast(`Uploading image ${i + 1}/${propImages.length}...`, 'default');
+                
+                // Upload file with proper error handling
+                const { data: uploadData, error: uploadError } = await supabase.storage
+                    .from('property-images')
+                    .upload(fileName, img.file, {
+                        cacheControl: '3600',
+                        upsert: false
+                    });
+                
+                if(uploadError) {
+                    console.error(`❌ Upload error for image ${i + 1}:`, uploadError);
+                    console.error(`   Message: ${uploadError.message}`);
+                    console.error(`   Status: ${uploadError.status}`);
+                    
+                    if(uploadError.message && uploadError.message.includes('not found')) {
+                        console.error('   → Bucket "property-images" does not exist');
+                        showToast('❌ Storage bucket not found. Create it at: https://app.supabase.com/ → Storage → New bucket → property-images', 'error');
+                    } else if(uploadError.message && uploadError.message.includes('Unauthorized')) {
+                        console.error('   → Unauthorized - check bucket policies');
+                        showToast('❌ Not authorized to upload. Check bucket policies.', 'error');
+                    } else if(uploadError.message && uploadError.message.includes('entity too large')) {
+                        console.error('   → File too large');
+                        showToast(`Image ${i + 1} is too large`, 'error');
+                    } else {
+                        console.error('   → Unknown upload error');
+                        showToast(`Upload failed: ${uploadError.message || 'Unknown error'}`, 'error');
+                    }
+                    failureCount++;
+                    continue;
+                }
+                
+                console.log(`✅ Upload successful, file path: ${uploadData.path}`);
+                
+                // Get public URL
+                const { data: urlData } = supabase.storage
+                    .from('property-images')
+                    .getPublicUrl(fileName);
+                
+                if(urlData && urlData.publicUrl) {
+                    uploadedUrls.push(urlData.publicUrl);
+                    showToast(`✅ Image ${i + 1} uploaded successfully`, 'success');
+                    console.log(`✅ Public URL: ${urlData.publicUrl}`);
+                    successCount++;
+                } else {
+                    console.error(`Could not generate public URL for image ${i + 1}`);
+                    showToast(`Could not get public URL for image ${i + 1}`, 'error');
+                    failureCount++;
+                }
+                
+            } catch(e) {
+                console.error(`❌ Exception uploading image ${i + 1}:`, e);
+                console.error(`   Stack: ${e.stack}`);
+                showToast(`Image ${i + 1} error: ${e.message}`, 'error');
+                failureCount++;
+            }
+        }
+        
+        // Summary
+        console.log(`📊 Upload Summary: ${successCount} succeeded, ${failureCount} failed`);
+        
+        if(uploadedUrls.length === 0) {
+            console.error('❌ NO IMAGES UPLOADED - All uploads failed');
+            showToast('❌ No images uploaded. Check console (F12) for detailed errors.', 'error');
+        } else if(uploadedUrls.length < propImages.length) {
+            console.warn(`⚠️ Partial upload: ${uploadedUrls.length} of ${propImages.length} succeeded`);
+            showToast(`✅ ${uploadedUrls.length} of ${propImages.length} images uploaded successfully`, 'default');
+        } else {
+            console.log('✅ All images uploaded successfully!');
+            showToast(`✅ All ${uploadedUrls.length} images uploaded successfully!`, 'success');
+        }
+        
+        return uploadedUrls;
+    }
+    
+    async function checkAuth() {
+        const { data: { user } } = await supabase.auth.getUser();
+        if(user) {
+            try {
+                const { data: adminCheck } = await supabase
+                    .from('admin_users')
+                    .select('role')
+                    .eq('id', user.id)
+                    .maybeSingle();
+                
+                if(adminCheck && adminCheck.role !== 'viewer') {
+                    currentUser = user;
+                    document.getElementById('authContainer').style.display = 'none';
+                    document.getElementById('adminContainer').style.display = 'grid';
+                    loadDashboard();
+                    loadProperties();
+                    loadInquiries();
+                    loadAgents();
+                    loadTestimonials();
+                    showToast('Welcome back!', 'success');
+                    return true;
+                }
+            } catch(e) {
+                console.log('Admin check error:', e);
+            }
+        }
+        document.getElementById('authContainer').style.display = 'flex';
+        document.getElementById('adminContainer').style.display = 'none';
+        return false;
+    }
+    
+    document.getElementById('loginFormElement')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value;
+        const password = document.getElementById('loginPassword').value;
+        const btn = e.target.querySelector('button');
+        btn.disabled = true;
+        btn.textContent = 'Signing in...';
+        
+        try {
+            const { error } = await supabase.auth.signInWithPassword({ email, password });
+            if(error) throw error;
+            showToast('Login successful!', 'success');
+            await checkAuth();
+        } catch(err) {
+            showToast('Login failed: Invalid credentials', 'error');
+            btn.disabled = false;
+            btn.textContent = 'Sign In';
+        }
+    });
+    
+    document.getElementById('logoutBtn')?.addEventListener('click', async () => {
+        await supabase.auth.signOut();
+        currentUser = null;
+        document.getElementById('authContainer').style.display = 'flex';
+        document.getElementById('adminContainer').style.display = 'none';
+        showToast('Signed out successfully', 'default');
+    });
+    
+    async function loadDashboard() {
+        try {
+            const { count: propCount } = await supabase.from('properties').select('*', { count: 'exact', head: true });
+            const { count: inquiryCount } = await supabase.from('inquiries').select('*', { count: 'exact', head: true });
+            const { count: agentCount } = await supabase.from('agents').select('*', { count: 'exact', head: true });
+            const { count: testimonialCount } = await supabase.from('testimonials').select('*', { count: 'exact', head: true });
+            
+            document.getElementById('dashboardStats').innerHTML = `
+                <div class="stat-card"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><p class="stat-label">Total Properties</p><p class="stat-number">${propCount || 0}</p></div>
+                <div class="stat-card"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><p class="stat-label">Total Inquiries</p><p class="stat-number">${inquiryCount || 0}</p></div>
+                <div class="stat-card"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><p class="stat-label">Agents</p><p class="stat-number">${agentCount || 0}</p></div>
+                <div class="stat-card"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 15.09 10.26 24 10.5 17.42 16.92 19.79 25.54 12 20.01 4.21 25.54 6.58 16.92 0 10.5 8.91 10.26"/></svg></div><p class="stat-label">Testimonials</p><p class="stat-number">${testimonialCount || 0}</p></div>
+            `;
+        } catch(e) {
+            showToast('Error loading dashboard', 'error');
+        }
+    }
+    
+    async function loadProperties() {
+        try {
+            const { data } = await supabase.from('properties').select('*').order('created_at', { ascending: false });
+            if(!data || data.length === 0) {
+                document.getElementById('propertiesList').innerHTML = '<div style="padding: 2rem; text-align: center; color: #64748b;">No properties yet. Click Add Property to get started.</div>';
+                return;
+            }
+            document.getElementById('propertiesList').innerHTML = `
+                <table>
+                    <thead><tr><th>Title</th><th>Location</th><th>Price</th><th>Type</th><th>Actions</th></tr></thead>
+                    <tbody>
+                        ${data.map(p => `
+                            <tr>
+                                <td>${escapeHtml(p.title)}</td>
+                                <td>${escapeHtml(p.location)}</td>
+                                <td>$${Number(p.price).toLocaleString()}</td>
+                                <td>${escapeHtml(p.property_type)}</td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-small" onclick="window.editProperty('${p.id}')">Edit</button>
+                                    <button class="btn btn-small btn-danger" onclick="window.deleteProperty('${p.id}')">Delete</button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        } catch(e) {
+            showToast('Error loading properties', 'error');
+        }
+    }
+    
+    async function loadInquiries() {
+        try {
+            const { data } = await supabase.from('inquiries').select('*').order('created_at', { ascending: false });
+            if(!data || data.length === 0) {
+                document.getElementById('inquiriesList').innerHTML = '<div style="padding: 2rem; text-align: center; color: #64748b;">No inquiries yet.</div>';
+                return;
+            }
+            document.getElementById('inquiriesList').innerHTML = `
+                <table>
+                    <thead><tr><th>Name</th><th>Email</th><th>Message</th><th>Date</th><th>Action</th></tr></thead>
+                    <tbody>
+                        ${data.map(i => `
+                            <tr>
+                                <td>${escapeHtml(i.name)}</td>
+                                <td>${escapeHtml(i.email)}</td>
+                                <td>${escapeHtml(i.message?.substring(0, 80))}</td>
+                                <td>${new Date(i.created_at).toLocaleDateString()}</td>
+                                <td><button class="btn btn-small btn-danger" onclick="window.deleteInquiry('${i.id}')">Delete</button></td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        } catch(e) {
+            showToast('Error loading inquiries', 'error');
+        }
+    }
+    
+    async function loadAgents() {
+        try {
+            const { data } = await supabase.from('agents').select('*');
+            if(!data || data.length === 0) {
+                document.getElementById('agentsList').innerHTML = '<div style="padding: 2rem; text-align: center; color: #64748b;">No agents yet. Click Add Agent to get started.</div>';
+                return;
+            }
+            document.getElementById('agentsList').innerHTML = `
+                <table>
+                    <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Position</th><th>Actions</th></tr></thead>
+                    <tbody>
+                        ${data.map(a => `
+                            <tr>
+                                <td>${escapeHtml(a.name)}</td>
+                                <td>${escapeHtml(a.email) || '-'}</td>
+                                <td>${escapeHtml(a.phone) || '-'}</td>
+                                <td>${escapeHtml(a.position) || '-'}</td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-small" onclick="window.editAgent('${a.id}')">Edit</button>
+                                    <button class="btn btn-small btn-danger" onclick="window.deleteAgent('${a.id}')">Delete</button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        } catch(e) {
+            showToast('Error loading agents', 'error');
+        }
+    }
+    
+    async function loadTestimonials() {
+        try {
+            const { data } = await supabase.from('testimonials').select('*');
+            if(!data || data.length === 0) {
+                document.getElementById('testimonialsList').innerHTML = '<div style="padding: 2rem; text-align: center; color: #64748b;">No testimonials yet. Click Add Testimonial to get started.</div>';
+                return;
+            }
+            document.getElementById('testimonialsList').innerHTML = `
+                <table>
+                    <thead><tr><th>Client</th><th>Rating</th><th>Comment</th><th>Featured</th><th>Actions</th></tr></thead>
+                    <tbody>
+                        ${data.map(t => `
+                            <tr>
+                                <td>${escapeHtml(t.client_name)}</td>
+                                <td>${'★'.repeat(t.rating)}</td>
+                                <td>${escapeHtml(t.comment?.substring(0, 60))}...</td>
+                                <td>${t.featured ? 'Yes' : 'No'}</td>
+                                <td class="action-buttons">
+                                    <button class="btn btn-small" onclick="window.editTestimonial('${t.id}')">Edit</button>
+                                    <button class="btn btn-small btn-danger" onclick="window.deleteTestimonial('${t.id}')">Delete</button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        } catch(e) {
+            showToast('Error loading testimonials', 'error');
+        }
+    }
+    
+    window.editProperty = async (id) => {
+        try {
+            const { data } = await supabase.from('properties').select('*').eq('id', id).single();
+            if(data) {
+                editingPropId = id;
+                document.getElementById('propTitle').value = data.title;
+                document.getElementById('propLocation').value = data.location;
+                document.getElementById('propType').value = data.property_type;
+                document.getElementById('propPrice').value = data.price;
+                document.getElementById('propBedrooms').value = data.bedrooms || '';
+                document.getElementById('propBathrooms').value = data.bathrooms || '';
+                document.getElementById('propAddress').value = data.address || '';
+                document.getElementById('propDescription').value = data.description || '';
+                document.getElementById('propFeatured').checked = data.featured || false;
+                propImages = [];
+                renderImagePreviews();
+                document.getElementById('propertyForm').style.display = 'block';
+                document.getElementById('propertyForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                showToast('Property loaded for editing', 'default');
+            }
+        } catch(e) {
+            showToast('Error loading property', 'error');
+        }
+    };
+    
+    window.deleteProperty = async (id) => {
+        if(confirm('Delete this property permanently? This cannot be undone.')) {
+            try {
+                await supabase.from('properties').delete().eq('id', id);
+                showToast('Property deleted successfully', 'default');
+                loadProperties();
+                loadDashboard();
+            } catch(e) {
+                showToast('Error deleting property', 'error');
+            }
+        }
+    };
+    
+    window.deleteInquiry = async (id) => {
+        if(confirm('Delete this inquiry?')) {
+            try {
+                await supabase.from('inquiries').delete().eq('id', id);
+                showToast('Inquiry deleted', 'default');
+                loadInquiries();
+                loadDashboard();
+            } catch(e) {
+                showToast('Error deleting inquiry', 'error');
+            }
+        }
+    };
+    
+    window.deleteAgent = async (id) => {
+        if(confirm('Delete this agent?')) {
+            try {
+                await supabase.from('agents').delete().eq('id', id);
+                showToast('Agent deleted', 'default');
+                loadAgents();
+                loadDashboard();
+            } catch(e) {
+                showToast('Error deleting agent', 'error');
+            }
+        }
+    };
+    
+    window.deleteTestimonial = async (id) => {
+        if(confirm('Delete this testimonial?')) {
+            try {
+                await supabase.from('testimonials').delete().eq('id', id);
+                showToast('Testimonial deleted', 'default');
+                loadTestimonials();
+                loadDashboard();
+            } catch(e) {
+                showToast('Error deleting testimonial', 'error');
+            }
+        }
+    };
+    
+    window.editAgent = async (id) => {
+        try {
+            const { data } = await supabase.from('agents').select('*').eq('id', id).single();
+            if(data) {
+                editingAgentId = id;
+                document.getElementById('agentName').value = data.name;
+                document.getElementById('agentEmail').value = data.email || '';
+                document.getElementById('agentPhone').value = data.phone || '';
+                document.getElementById('agentPosition').value = data.position || '';
+                document.getElementById('agentBio').value = data.bio || '';
+                document.getElementById('agentForm').style.display = 'block';
+                document.getElementById('agentForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                showToast('Agent loaded for editing', 'default');
+            }
+        } catch(e) {
+            showToast('Error loading agent', 'error');
+        }
+    };
+    
+    window.editTestimonial = async (id) => {
+        try {
+            const { data } = await supabase.from('testimonials').select('*').eq('id', id).single();
+            if(data) {
+                editingTestId = id;
+                document.getElementById('clientName').value = data.client_name;
+                document.getElementById('rating').value = data.rating;
+                document.getElementById('clientComment').value = data.comment;
+                document.getElementById('testimonialFeatured').checked = data.featured;
+                document.getElementById('testimonialForm').style.display = 'block';
+                document.getElementById('testimonialForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                showToast('Testimonial loaded for editing', 'default');
+            }
+        } catch(e) {
+            showToast('Error loading testimonial', 'error');
+        }
+    };
+    
+    document.getElementById('propertyForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const title = document.getElementById('propTitle').value;
+        if(!title) {
+            showToast('Please enter a property title', 'error');
+            return;
+        }
+        
+        const slug = generateSlug(title);
+        let imageUrls = [];
+        
+        const payload = {
+            title: title,
+            slug: slug,
+            location: document.getElementById('propLocation').value,
+            property_type: document.getElementById('propType').value,
+            price: parseInt(document.getElementById('propPrice').value),
+            bedrooms: parseInt(document.getElementById('propBedrooms').value) || null,
+            bathrooms: parseInt(document.getElementById('propBathrooms').value) || null,
+            address: document.getElementById('propAddress').value,
+            description: document.getElementById('propDescription').value,
+            featured: document.getElementById('propFeatured').checked,
+            status: 'Available'
+        };
+        
+        const btn = e.target.querySelector('button[type="submit"]');
+        const originalText = btn.textContent;
+        btn.disabled = true;
+        
+        try {
+            // Upload images first
+            if(propImages.length > 0) {
+                btn.textContent = `Uploading ${propImages.length} image(s)...`;
+                const tempId = editingPropId || 'prop-' + Date.now();
+                imageUrls = await uploadImages(tempId);
+                
+                // If no images uploaded, warn but allow property creation
+                if(imageUrls.length === 0) {
+                    const continueAnyway = confirm('No images were uploaded. Continue creating property without images?');
+                    if(!continueAnyway) {
+                        btn.disabled = false;
+                        btn.textContent = originalText;
+                        return;
+                    }
+                } else {
+                    // Store images
+                    payload.image_url = imageUrls[0]; // First image as main image
+                    payload.images = imageUrls; // All images as array
+                    
+                    console.log(`Storing ${imageUrls.length} image URLs in database`);
+                    console.log('Image URLs:', imageUrls);
+                }
+            }
+            
+            btn.textContent = editingPropId ? 'Updating property...' : 'Creating property...';
+            
+            console.log('Creating/updating property with payload:', payload);
+            
+            let result;
+            if(editingPropId) {
+                result = await supabase.from('properties').update(payload).eq('id', editingPropId);
+                console.log('Update result:', result);
+            } else {
+                result = await supabase.from('properties').insert(payload);
+                console.log('Insert result:', result);
+            }
+            
+            if(result.error) {
+                console.error('Database error:', result.error);
+                showToast('Database error: ' + result.error.message, 'error');
+            } else {
+                showToast(editingPropId ? '✅ Property updated successfully!' : '✅ Property created successfully!', 'success');
+                editingPropId = null;
+                propImages = [];
+                document.getElementById('propertyForm').style.display = 'none';
+                document.getElementById('propertyForm').reset();
+                renderImagePreviews();
+                loadProperties();
+                loadDashboard();
+            }
+        } catch(e) {
+            console.error('Property form error:', e);
+            console.error('Stack:', e.stack);
+            showToast('Error: ' + e.message, 'error');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = originalText;
+        }
+    });
+    
+    document.getElementById('agentForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+            name: document.getElementById('agentName').value,
+            email: document.getElementById('agentEmail').value,
+            phone: document.getElementById('agentPhone').value,
+            position: document.getElementById('agentPosition').value,
+            bio: document.getElementById('agentBio').value
+        };
+        
+        const btn = e.target.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        btn.textContent = editingAgentId ? 'Updating...' : 'Adding...';
+        
+        try {
+            let agentId = editingAgentId;
+            
+            if(editingAgentId) {
+                await supabase.from('agents').update(payload).eq('id', editingAgentId);
+                showToast('Agent updated successfully!', 'success');
+            } else {
+                const result = await supabase.from('agents').insert(payload).select();
+                if(result.data && result.data.length > 0) {
+                    agentId = result.data[0].id;
+                }
+                showToast('Agent added successfully!', 'success');
+            }
+            
+            // Upload image if selected
+            if(agentImage && agentId) {
+                const imageUrl = await uploadAgentImage(agentId);
+                if(imageUrl) {
+                    await supabase.from('agents').update({ agent_image_url: imageUrl }).eq('id', agentId);
+                }
+            }
+            
+            editingAgentId = null;
+            agentImage = null;
+            document.getElementById('agentForm').style.display = 'none';
+            document.getElementById('agentForm').reset();
+            document.getElementById('agentImagePreview').style.display = 'none';
+            document.getElementById('agentImageStatus').textContent = 'Click to upload profile picture';
+            loadAgents();
+            loadDashboard();
+        } catch(e) {
+            showToast('Error: ' + e.message, 'error');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = editingAgentId ? 'Update Agent' : 'Save Agent';
+        }
+    });
+    
+    document.getElementById('testimonialForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+            client_name: document.getElementById('clientName').value,
+            rating: parseInt(document.getElementById('rating').value),
+            comment: document.getElementById('clientComment').value,
+            featured: document.getElementById('testimonialFeatured').checked
+        };
+        
+        const btn = e.target.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        btn.textContent = editingTestId ? 'Updating...' : 'Adding...';
+        
+        try {
+            let testimonialId = editingTestId;
+            
+            if(editingTestId) {
+                await supabase.from('testimonials').update(payload).eq('id', editingTestId);
+                showToast('Review updated successfully!', 'success');
+            } else {
+                const result = await supabase.from('testimonials').insert(payload).select();
+                if(result.data && result.data.length > 0) {
+                    testimonialId = result.data[0].id;
+                }
+                showToast('Review added successfully!', 'success');
+            }
+            
+            // Upload image if selected
+            if(testimonialImage && testimonialId) {
+                const imageUrl = await uploadTestimonialImage(testimonialId);
+                if(imageUrl) {
+                    await supabase.from('testimonials').update({ testimonial_image_url: imageUrl }).eq('id', testimonialId);
+                }
+            }
+            
+            editingTestId = null;
+            testimonialImage = null;
+            document.getElementById('testimonialForm').style.display = 'none';
+            document.getElementById('testimonialForm').reset();
+            document.getElementById('testimonialImagePreview').style.display = 'none';
+            document.getElementById('testimonialImageStatus').textContent = 'Click to upload client photo';
+            loadTestimonials();
+            loadDashboard();
+        } catch(e) {
+            showToast('Error: ' + e.message, 'error');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = editingTestId ? 'Update Review' : 'Save Review';
+        }
+    });
+    
+    document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const page = btn.dataset.page;
+            document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.admin-section').forEach(sec => sec.style.display = 'none');
+            if(page === 'dashboard') { document.getElementById('dashboardSection').style.display = 'block'; loadDashboard(); }
+            if(page === 'properties') { document.getElementById('propertiesSection').style.display = 'block'; loadProperties(); }
+            if(page === 'inquiries') { document.getElementById('inquiriesSection').style.display = 'block'; loadInquiries(); }
+            if(page === 'agents') { document.getElementById('agentsSection').style.display = 'block'; loadAgents(); }
+            if(page === 'testimonials') { document.getElementById('testimonialsSection').style.display = 'block'; loadTestimonials(); }
+        });
+    });
+    
+    document.getElementById('showPropertyFormBtn')?.addEventListener('click', () => {
+        editingPropId = null;
+        propImages = [];
+        document.getElementById('propertyForm').reset();
+        renderImagePreviews();
+        document.getElementById('propertyForm').style.display = 'block';
+        document.getElementById('propertyForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    document.getElementById('cancelPropertyBtn')?.addEventListener('click', () => {
+        document.getElementById('propertyForm').style.display = 'none';
+        propImages = [];
+        renderImagePreviews();
+    });
+    
+    document.getElementById('showAgentFormBtn')?.addEventListener('click', () => {
+        editingAgentId = null;
+        document.getElementById('agentForm').reset();
+        document.getElementById('agentForm').style.display = 'block';
+        document.getElementById('agentForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    document.getElementById('cancelAgentBtn')?.addEventListener('click', () => document.getElementById('agentForm').style.display = 'none');
+    
+    document.getElementById('showTestimonialFormBtn')?.addEventListener('click', () => {
+        editingTestId = null;
+        document.getElementById('testimonialForm').reset();
+        document.getElementById('testimonialForm').style.display = 'block';
+        document.getElementById('testimonialForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    document.getElementById('cancelTestimonialBtn')?.addEventListener('click', () => document.getElementById('testimonialForm').style.display = 'none');
+    
+    // Agent Image Upload
+    let agentImage = null;
+    const agentImageInput = document.getElementById('agentImage');
+    const agentImageLabel = document.querySelector('label[for="agentImage"]');
+    
+    if(agentImageInput) {
+        agentImageInput.addEventListener('change', (e) => {
+            if(e.target.files.length > 0) {
+                agentImage = { file: e.target.files[0] };
+                renderAgentImagePreview();
+                document.getElementById('agentImageStatus').textContent = '✅ Image selected: ' + e.target.files[0].name;
+            }
+        });
+        
+        agentImageLabel.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            agentImageLabel.classList.add('dragging');
+        });
+        
+        agentImageLabel.addEventListener('dragleave', () => {
+            agentImageLabel.classList.remove('dragging');
+        });
+        
+        agentImageLabel.addEventListener('drop', (e) => {
+            e.preventDefault();
+            agentImageLabel.classList.remove('dragging');
+            
+            const dataTransfer = new DataTransfer();
+            Array.from(e.dataTransfer.files).forEach(file => dataTransfer.items.add(file));
+            agentImageInput.files = dataTransfer.files;
+            
+            const event = new Event('change', { bubbles: true });
+            agentImageInput.dispatchEvent(event);
+        });
+    }
+    
+    function renderAgentImagePreview() {
+        const container = document.getElementById('agentImagePreview');
+        if(agentImage) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                container.style.display = 'block';
+                container.innerHTML = `<img src="${e.target.result}" style="max-width: 200px; max-height: 200px; border-radius: 8px; object-fit: cover;">
+                    <button type="button" style="margin-top: 8px; padding: 6px 12px; background: #ef4444; color: white; border: none; border-radius: 4px; cursor: pointer;" onclick="agentImage = null; document.getElementById('agentImagePreview').style.display = 'none'; document.getElementById('agentImage').value = ''; document.getElementById('agentImageStatus').textContent = 'Click to upload profile picture';">Remove</button>`;
+            };
+            reader.readAsDataURL(agentImage.file);
+        }
+    }
+    
+    async function uploadAgentImage(agentId) {
+        if(!agentImage) return null;
+        
+        const maxFileSize = 5 * 1024 * 1024;
+        console.log(`Starting agent image upload for agent ${agentId}`);
+        
+        try {
+            if(agentImage.file.size > maxFileSize) {
+                showToast('Image exceeds 5MB limit', 'error');
+                return null;
+            }
+            
+            const ext = agentImage.file.name.split('.').pop().toLowerCase();
+            const validExts = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
+            
+            if(!validExts.includes(ext)) {
+                showToast('Invalid file type', 'error');
+                return null;
+            }
+            
+            const timestamp = Date.now();
+            const random = Math.random().toString(36).substring(7);
+            const fileName = `agent-${agentId}-${timestamp}-${random}.${ext}`;
+            
+            console.log(`⏳ Uploading agent image: ${fileName}`);
+            showToast(`Uploading profile picture...`, 'default');
+            
+            const { data: uploadData, error: uploadError } = await supabase.storage
+                .from('property-images')
+                .upload(fileName, agentImage.file, { cacheControl: '3600', upsert: false });
+            
+            if(uploadError) {
+                console.error(`❌ Upload error:`, uploadError);
+                if(uploadError.message && uploadError.message.includes('not found')) {
+                    showToast('❌ Storage bucket not found', 'error');
+                } else if(uploadError.message && uploadError.message.includes('Unauthorized')) {
+                    showToast('❌ Not authorized to upload', 'error');
+                } else {
+                    showToast(`Upload failed: ${uploadError.message}`, 'error');
+                }
+                return null;
+            }
+            
+            const { data: urlData } = supabase.storage.from('property-images').getPublicUrl(fileName);
+            if(urlData && urlData.publicUrl) {
+                showToast(`✅ Profile picture uploaded successfully`, 'success');
+                console.log(`✅ Public URL: ${urlData.publicUrl}`);
+                return urlData.publicUrl;
+            }
+        } catch(e) {
+            console.error(`❌ Exception uploading agent image:`, e);
+            showToast(`Upload error: ${e.message}`, 'error');
+        }
+        return null;
+    }
+    
+    // Testimonial Image Upload
+    let testimonialImage = null;
+    const testimonialImageInput = document.getElementById('testimonialImage');
+    const testimonialImageLabel = document.querySelector('label[for="testimonialImage"]');
+    
+    if(testimonialImageInput) {
+        testimonialImageInput.addEventListener('change', (e) => {
+            if(e.target.files.length > 0) {
+                testimonialImage = { file: e.target.files[0] };
+                renderTestimonialImagePreview();
+                document.getElementById('testimonialImageStatus').textContent = '✅ Image selected: ' + e.target.files[0].name;
+            }
+        });
+        
+        testimonialImageLabel.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            testimonialImageLabel.classList.add('dragging');
+        });
+        
+        testimonialImageLabel.addEventListener('dragleave', () => {
+            testimonialImageLabel.classList.remove('dragging');
+        });
+        
+        testimonialImageLabel.addEventListener('drop', (e) => {
+            e.preventDefault();
+            testimonialImageLabel.classList.remove('dragging');
+            
+            const dataTransfer = new DataTransfer();
+            Array.from(e.dataTransfer.files).forEach(file => dataTransfer.items.add(file));
+            testimonialImageInput.files = dataTransfer.files;
+            
+            const event = new Event('change', { bubbles: true });
+            testimonialImageInput.dispatchEvent(event);
+        });
+    }
+    
+    function renderTestimonialImagePreview() {
+        const container = document.getElementById('testimonialImagePreview');
+        if(testimonialImage) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                container.style.display = 'block';
+                container.innerHTML = `<img src="${e.target.result}" style="max-width: 200px; max-height: 200px; border-radius: 50%; object-fit: cover;">
+                    <button type="button" style="margin-top: 8px; padding: 6px 12px; background: #ef4444; color: white; border: none; border-radius: 4px; cursor: pointer;" onclick="testimonialImage = null; document.getElementById('testimonialImagePreview').style.display = 'none'; document.getElementById('testimonialImage').value = ''; document.getElementById('testimonialImageStatus').textContent = 'Click to upload client photo';">Remove</button>`;
+            };
+            reader.readAsDataURL(testimonialImage.file);
+        }
+    }
+    
+    async function uploadTestimonialImage(testimonialId) {
+        if(!testimonialImage) return null;
+        
+        const maxFileSize = 5 * 1024 * 1024;
+        console.log(`Starting testimonial image upload for testimonial ${testimonialId}`);
+        
+        try {
+            if(testimonialImage.file.size > maxFileSize) {
+                showToast('Image exceeds 5MB limit', 'error');
+                return null;
+            }
+            
+            const ext = testimonialImage.file.name.split('.').pop().toLowerCase();
+            const validExts = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
+            
+            if(!validExts.includes(ext)) {
+                showToast('Invalid file type', 'error');
+                return null;
+            }
+            
+            const timestamp = Date.now();
+            const random = Math.random().toString(36).substring(7);
+            const fileName = `testimonial-${testimonialId}-${timestamp}-${random}.${ext}`;
+            
+            console.log(`⏳ Uploading testimonial image: ${fileName}`);
+            showToast(`Uploading profile picture...`, 'default');
+            
+            const { data: uploadData, error: uploadError } = await supabase.storage
+                .from('property-images')
+                .upload(fileName, testimonialImage.file, { cacheControl: '3600', upsert: false });
+            
+            if(uploadError) {
+                console.error(`❌ Upload error:`, uploadError);
+                if(uploadError.message && uploadError.message.includes('not found')) {
+                    showToast('❌ Storage bucket not found', 'error');
+                } else if(uploadError.message && uploadError.message.includes('Unauthorized')) {
+                    showToast('❌ Not authorized to upload', 'error');
+                } else {
+                    showToast(`Upload failed: ${uploadError.message}`, 'error');
+                }
+                return null;
+            }
+            
+            const { data: urlData } = supabase.storage.from('property-images').getPublicUrl(fileName);
+            if(urlData && urlData.publicUrl) {
+                showToast(`✅ Profile picture uploaded successfully`, 'success');
+                console.log(`✅ Public URL: ${urlData.publicUrl}`);
+                return urlData.publicUrl;
+            }
+        } catch(e) {
+            console.error(`❌ Exception uploading testimonial image:`, e);
+            showToast(`Upload error: ${e.message}`, 'error');
+        }
+        return null;
+    }
+    
+    checkAuth();
+</script>
+</body>
+</html>
