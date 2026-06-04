@@ -358,6 +358,11 @@
             line-height: 1.2;
         }
 
+        .stat-number.stat-currency {
+            font-size: 2rem;
+            overflow-wrap: anywhere;
+        }
+
         .admin-form {
             background: rgba(250, 252, 255, 0.7);
             backdrop-filter: blur(10px);
@@ -613,6 +618,9 @@
             .stat-number {
                 font-size: 1.75rem;
             }
+            .stat-number.stat-currency {
+                font-size: 1.5rem;
+            }
             .form-grid {
                 grid-template-columns: 1fr;
             }
@@ -640,6 +648,9 @@
             }
             .stat-number {
                 font-size: 1.5rem;
+            }
+            .stat-number.stat-currency {
+                font-size: 1.25rem;
             }
         }
 
@@ -755,6 +766,162 @@
             color: #10b981;
             font-size: 0.8rem;
             margin-top: 0.25rem;
+        }
+        .dashboard-grid {
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1rem;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-radius: 18px;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+            padding: 1.25rem;
+        }
+
+        .stat-card::before {
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #2563eb 0%, #059669 45%, #8b7355 100%);
+            border-radius: 18px 18px 0 0;
+        }
+
+        .stat-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card:nth-child(1) .stat-icon { background: #e0f2fe; color: #0369a1; }
+        .stat-card:nth-child(2) .stat-icon { background: #dcfce7; color: #047857; }
+        .stat-card:nth-child(3) .stat-icon { background: #fef3c7; color: #b45309; }
+        .stat-card:nth-child(4) .stat-icon { background: #ede9fe; color: #6d28d9; }
+        .stat-card:nth-child(5) .stat-icon { background: #fee2e2; color: #b91c1c; }
+
+        .stat-icon svg {
+            color: currentColor;
+        }
+
+        .stat-label {
+            letter-spacing: 0;
+        }
+
+        .stat-trend {
+            color: #64748b;
+            font-size: 0.78rem;
+            margin-top: 0.6rem;
+            font-weight: 600;
+        }
+
+        .property-admin-list {
+            display: grid;
+            gap: 0.85rem;
+        }
+
+        .property-admin-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(120px, 0.7fr) minmax(120px, 0.7fr) auto;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+        }
+
+        .property-admin-title {
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 0.25rem;
+        }
+
+        .property-admin-meta,
+        .property-admin-label {
+            color: #64748b;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .property-admin-price {
+            color: #0f172a;
+            font-weight: 800;
+        }
+
+        .status-chip {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 28px;
+            padding: 0.32rem 0.65rem;
+            border-radius: 999px;
+            background: #ecfdf5;
+            color: #047857;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .admin-container {
+                min-height: 100dvh;
+            }
+
+            .admin-sidebar {
+                position: sticky;
+                top: 0;
+                z-index: 20;
+                border-radius: 0 0 18px 18px;
+            }
+
+            .admin-nav {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                padding-bottom: 0.25rem;
+            }
+
+            .nav-item {
+                min-width: max-content;
+                flex: 0 0 auto;
+            }
+
+            .admin-main {
+                padding: 1rem;
+                max-height: none;
+            }
+
+            .admin-section {
+                padding: 1rem;
+                border-radius: 18px;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-actions,
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .section-actions .btn,
+            .form-actions .btn {
+                width: 100%;
+            }
+
+            .property-admin-row {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+
+            .action-buttons {
+                width: 100%;
+            }
+
+            .action-buttons .btn {
+                flex: 1;
+            }
         }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -989,6 +1156,15 @@
             if (m === '>') return '&gt;';
             return m;
         });
+    }
+
+    function formatCurrency(value) {
+        return new Intl.NumberFormat('en-NG', {
+            style: 'currency',
+            currency: 'NGN',
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 0
+        }).format(value || 0);
     }
     
     // Image upload handling
@@ -1229,16 +1405,31 @@
     
     async function loadDashboard() {
         try {
-            const { count: propCount } = await supabase.from('properties').select('*', { count: 'exact', head: true });
-            const { count: inquiryCount } = await supabase.from('inquiries').select('*', { count: 'exact', head: true });
-            const { count: agentCount } = await supabase.from('agents').select('*', { count: 'exact', head: true });
-            const { count: testimonialCount } = await supabase.from('testimonials').select('*', { count: 'exact', head: true });
+            const [
+                { count: propCount },
+                { count: inquiryCount },
+                { count: agentCount },
+                { count: testimonialCount },
+                { data: propertyValues }
+            ] = await Promise.all([
+                supabase.from('properties').select('*', { count: 'exact', head: true }),
+                supabase.from('inquiries').select('*', { count: 'exact', head: true }),
+                supabase.from('agents').select('*', { count: 'exact', head: true }),
+                supabase.from('testimonials').select('*', { count: 'exact', head: true }),
+                supabase.from('properties').select('price')
+            ]);
+
+            const totalPropertyValue = (propertyValues || []).reduce((total, property) => {
+                const price = Number(property.price);
+                return Number.isFinite(price) ? total + price : total;
+            }, 0);
             
             document.getElementById('dashboardStats').innerHTML = `
-                <div class="stat-card"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><p class="stat-label">Total Properties</p><p class="stat-number">${propCount || 0}</p></div>
-                <div class="stat-card"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><p class="stat-label">Total Inquiries</p><p class="stat-number">${inquiryCount || 0}</p></div>
-                <div class="stat-card"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><p class="stat-label">Agents</p><p class="stat-number">${agentCount || 0}</p></div>
-                <div class="stat-card"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 15.09 10.26 24 10.5 17.42 16.92 19.79 25.54 12 20.01 4.21 25.54 6.58 16.92 0 10.5 8.91 10.26"/></svg></div><p class="stat-label">Testimonials</p><p class="stat-number">${testimonialCount || 0}</p></div>
+                <div class="stat-card"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><p class="stat-label">Total Properties</p><p class="stat-number">${propCount || 0}</p><p class="stat-trend">Active listing inventory</p></div>
+                <div class="stat-card"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 3h10a4 4 0 0 1 0 8H7V3z"/><path d="M7 11h11a4 4 0 0 1 0 8H7V11z"/><path d="M4 3h12M4 19h12"/></svg></div><p class="stat-label">Total Property Value</p><p class="stat-number stat-currency">${formatCurrency(totalPropertyValue)}</p><p class="stat-trend">Portfolio value in Naira</p></div>
+                <div class="stat-card"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><p class="stat-label">Total Inquiries</p><p class="stat-number">${inquiryCount || 0}</p><p class="stat-trend">Client messages received</p></div>
+                <div class="stat-card"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><p class="stat-label">Agents</p><p class="stat-number">${agentCount || 0}</p><p class="stat-trend">Sales team profiles</p></div>
+                <div class="stat-card"><div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 17.3L18.2 21l-1.6-7L22 9.2l-7.1-.6L12 2 9.1 8.6 2 9.2l5.4 4.8L5.8 21z"/></svg></div><p class="stat-label">Testimonials</p><p class="stat-number">${testimonialCount || 0}</p><p class="stat-trend">Published client feedback</p></div>
             `;
         } catch(e) {
             showToast('Error loading dashboard', 'error');
@@ -1253,23 +1444,28 @@
                 return;
             }
             document.getElementById('propertiesList').innerHTML = `
-                <table>
-                    <thead><tr><th>Title</th><th>Location</th><th>Price</th><th>Type</th><th>Actions</th></tr></thead>
-                    <tbody>
-                        ${data.map(p => `
-                            <tr>
-                                <td>${escapeHtml(p.title)}</td>
-                                <td>${escapeHtml(p.location)}</td>
-                                <td>$${Number(p.price).toLocaleString()}</td>
-                                <td>${escapeHtml(p.property_type)}</td>
-                                <td class="action-buttons">
-                                    <button class="btn btn-small" onclick="window.editProperty('${p.id}')">Edit</button>
-                                    <button class="btn btn-small btn-danger" onclick="window.deleteProperty('${p.id}')">Delete</button>
-                                </td>
-                            </tr>
-                        `).join('')}
-                    </tbody>
-                </table>
+                <div class="property-admin-list">
+                    ${data.map(p => `
+                        <div class="property-admin-row">
+                            <div>
+                                <div class="property-admin-title">${escapeHtml(p.title)}</div>
+                                <div class="property-admin-meta">${escapeHtml(p.location || 'No location')} &middot; ${escapeHtml(p.property_type || 'Property')}</div>
+                            </div>
+                            <div>
+                                <div class="property-admin-label">Price</div>
+                                <div class="property-admin-price">${formatCurrency(p.price)}</div>
+                            </div>
+                            <div>
+                                <div class="property-admin-label">Status</div>
+                                <span class="status-chip">${escapeHtml(p.status || 'Available')}</span>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn btn-small" onclick="window.editProperty('${p.id}')">Edit</button>
+                                <button class="btn btn-small btn-danger" onclick="window.deleteProperty('${p.id}')">Delete</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
             `;
         } catch(e) {
             showToast('Error loading properties', 'error');

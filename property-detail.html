@@ -548,7 +548,7 @@
 
             <!-- Map section -->
             <div class="property-map-section" id="map-section">
-                <div class="map-overlay">📍 Prime location • map integration ready</div>
+                <div class="map-overlay">Prime location - map integration ready</div>
             </div>
 
             <!-- Inquiry Form -->
@@ -613,7 +613,7 @@
         }
 
         function formatPrice(price) {
-            return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(price || 0);
+            return new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN', maximumFractionDigits: 0 }).format(price || 0);
         }
 
         async function renderUI() {
@@ -668,13 +668,13 @@
                         <div class="property-description"><h3>About this property</h3><p>${escapeHtml(currentProperty.description || 'Experience modern living at its finest. This property features elegant design and premium amenities.')}</p></div>
                         <div class="agent-section">
                             <div class="agent-card">
-                                ${agent.agent_image_url ? `<img src="${agent.agent_image_url}" class="agent-photo" onerror="this.style.display='none'">` : `<div class="agent-photo" style="background:#e8e0d8; display:flex; align-items:center; justify-content:center;">👤</div>`}
+                        ${agent.agent_image_url ? `<img src="${agent.agent_image_url}" class="agent-photo" onerror="this.style.display='none'">` : `<div class="agent-photo" style="background:#e8e0d8; display:flex; align-items:center; justify-content:center;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>`}
                                 <div class="agent-info">
                                     <h4>${escapeHtml(agent.name)}</h4>
                                     <p class="agent-position">${escapeHtml(agent.position || 'Property Specialist')}</p>
                                     <div class="agent-links">
-                                        ${agent.phone ? `<a href="tel:${agent.phone}" class="agent-link">📞 ${agent.phone}</a>` : ''}
-                                        ${agent.email ? `<a href="mailto:${agent.email}" class="agent-link">✉️ Email</a>` : ''}
+                                        ${agent.phone ? `<a href="tel:${agent.phone}" class="agent-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.7.6 2.5a2 2 0 0 1-.5 2.1L8 9.2a16 16 0 0 0 6.8 6.8l.9-1.2a2 2 0 0 1 2.1-.5c.8.3 1.6.5 2.5.6a2 2 0 0 1 1.7 2z"/></svg>${agent.phone}</a>` : ''}
+                                        ${agent.email ? `<a href="mailto:${agent.email}" class="agent-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>Email</a>` : ''}
                                     </div>
                                 </div>
                             </div>
@@ -701,7 +701,7 @@
                 attachEvents();
             } catch (err) {
                 console.error(err);
-                container.innerHTML = `<div style="text-align:center; padding:3rem;">⚠️ Property not found. <a href="/properties.html">Browse listings →</a></div>`;
+                container.innerHTML = `<div style="text-align:center; padding:3rem;">Property not found. <a href="/properties.html">Browse listings</a></div>`;
             }
         }
 

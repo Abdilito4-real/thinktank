@@ -59,7 +59,7 @@ export class SEO {
             name: property.title,
             description: property.description,
             price: property.price,
-            priceCurrency: 'USD',
+            priceCurrency: 'NGN',
             url: url,
             image: primaryImage,
             address: {

@@ -753,6 +753,410 @@
                 margin-top: 1rem;
             }
         }
+
+        /* Mobile-first real estate feed refinements */
+        body {
+            background: #f4f7fb;
+            min-width: 320px;
+        }
+
+        .container {
+            padding: 0 1rem;
+        }
+
+        .navbar-container {
+            padding: 0.85rem 1rem;
+            gap: 1rem;
+        }
+
+        .cta-button,
+        .search-btn,
+        .clear-filters,
+        .filters select,
+        .filters input,
+        .search-box input {
+            border-radius: 12px;
+        }
+
+        .cta-button {
+            padding: 0.65rem 1rem;
+            white-space: nowrap;
+        }
+
+        .properties-hero {
+            background: linear-gradient(135deg, #f7f9fc 0%, #eef3f8 52%, #f7f1eb 100%);
+            padding: 2rem 0 1.5rem;
+        }
+
+        .properties-hero .section-title {
+            font-size: 1.9rem;
+        }
+
+        .properties-hero .subtitle {
+            font-size: 0.98rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-filters {
+            padding: 1rem;
+            border-radius: 16px;
+        }
+
+        .search-box {
+            flex-direction: column;
+            margin-bottom: 1rem;
+        }
+
+        .search-box input,
+        .filters select,
+        .filters input {
+            font-size: 16px;
+        }
+
+        .search-btn {
+            padding: 0.9rem 1.25rem;
+        }
+
+        .filters {
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        .properties-section {
+            padding: 1.5rem 0 4rem;
+        }
+
+        .properties-grid {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .property-card {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            backdrop-filter: none;
+        }
+
+        .property-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 36px rgba(15, 23, 42, 0.14);
+        }
+
+        .property-image {
+            height: 180px;
+        }
+
+        .image-overlay {
+            position: absolute;
+            inset: 0;
+            padding: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            pointer-events: none;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.36) 0%, rgba(15, 23, 42, 0.02) 46%, rgba(15, 23, 42, 0.38) 100%);
+        }
+
+        .overlay-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: white;
+            padding: 0.42rem 0.72rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            line-height: 1;
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+            text-transform: uppercase;
+        }
+
+        .badge-new { background: #2563eb; }
+        .badge-featured { background: #7c3aed; }
+        .badge-reduced { background: #ea580c; }
+        .badge-verified { background: #059669; color: #ffffff; }
+
+        .image-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            pointer-events: auto;
+        }
+
+        .icon-action {
+            width: 38px;
+            height: 38px;
+            border: none;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.92);
+            color: #0f172a;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+            opacity: 0.96;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .icon-action:hover {
+            transform: translateY(-2px);
+            opacity: 1;
+        }
+
+        .icon-action svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .photo-count {
+            align-self: center;
+            background: rgba(15, 23, 42, 0.72);
+            color: white;
+            border-radius: 999px;
+            padding: 0.38rem 0.65rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .property-content {
+            padding: 1rem;
+            gap: 0.7rem;
+        }
+
+        .property-title {
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+
+        .property-location {
+            margin-bottom: 0;
+        }
+
+        .property-price {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #0f172a;
+            background: none;
+            -webkit-background-clip: border-box;
+            background-clip: border-box;
+            line-height: 1.15;
+        }
+
+        .property-features {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.55rem;
+            color: #334155;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .feature-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .feature-pill svg,
+        .property-location svg,
+        .verified-row svg,
+        .agent-line svg,
+        .listed-date svg {
+            width: 16px;
+            height: 16px;
+            flex: 0 0 auto;
+        }
+
+        .amenities-list li,
+        .nearby-list li {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 0.42rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            color: #334155;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .amenities-list svg,
+        .nearby-list svg {
+            width: 15px;
+            height: 15px;
+            color: #6b5740;
+        }
+
+        .nearby-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .verified-row,
+        .agent-line,
+        .listed-date {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.82rem;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .verified-row {
+            color: #047857;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+        }
+
+        .desktop-extra {
+            display: none;
+        }
+
+        .mobile-extra {
+            display: none;
+            gap: 0.8rem;
+            padding-top: 0.25rem;
+        }
+
+        .property-card.expanded .mobile-extra {
+            display: grid;
+        }
+
+        .property-footer {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.65rem;
+            margin-top: 0.25rem;
+            padding-top: 0.9rem;
+        }
+
+        .card-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.65rem;
+            width: 100%;
+        }
+
+        .view-btn,
+        .tour-btn,
+        .mobile-expand-btn {
+            color: white;
+            text-decoration: none;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+        }
+
+        .tour-btn,
+        .mobile-expand-btn {
+            background: #f8fafc;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+            box-shadow: none;
+        }
+
+        .view-btn:hover,
+        .tour-btn:hover,
+        .mobile-expand-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        @media (min-width: 760px) {
+            .container {
+                padding: 0 2rem;
+            }
+
+            .navbar-container {
+                padding: 1rem 2rem;
+            }
+
+            .properties-hero {
+                padding: 4rem 0 3rem;
+            }
+
+            .properties-hero .section-title {
+                font-size: 3rem;
+            }
+
+            .search-filters {
+                padding: 1.5rem;
+                border-radius: 20px;
+            }
+
+            .search-box {
+                flex-direction: row;
+            }
+
+            .filters {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .properties-section {
+                padding: 2.5rem 0 5rem;
+            }
+
+            .properties-grid {
+                grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .property-image {
+                height: 220px;
+            }
+
+            .property-content {
+                padding: 1.25rem;
+            }
+
+            .property-price {
+                font-size: 2rem;
+            }
+
+            .desktop-extra {
+                display: grid;
+                gap: 0.9rem;
+            }
+
+            .mobile-extra,
+            .mobile-expand-btn {
+                display: none !important;
+            }
+
+            .card-actions {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .image-actions {
+                opacity: 0;
+                transform: translateX(6px);
+                transition: opacity 0.2s, transform 0.2s;
+            }
+
+            .property-card:hover .image-actions {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
     </style>
 </head>
 <body>
@@ -904,7 +1308,72 @@
     let filteredProperties = [];
     
     function formatPrice(price) {
-        return '$' + price.toLocaleString();
+        return new Intl.NumberFormat('en-NG', {
+            style: 'currency',
+            currency: 'NGN',
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 0
+        }).format(Number(price) || 0);
+    }
+
+    function icon(name) {
+        const icons = {
+            heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>',
+            share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
+            video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>',
+            bed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18v-6a4 4 0 0 1 4-4h4v10"/><path d="M10 12h10a2 2 0 0 1 2 2v4"/><path d="M2 18h20"/><path d="M2 21v-3M22 21v-3"/></svg>',
+            bath: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h18v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-3z"/><path d="M6 12V5a2 2 0 0 1 2-2h1"/><path d="M9 6h4"/><path d="M7 20l-1 2M18 20l1 2"/></svg>',
+            area: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>',
+            location: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+            check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M20 6L9 17l-5-5"/></svg>',
+            calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v4M16 2v4M3 10h18"/><rect x="3" y="4" width="18" height="18" rx="2"/></svg>',
+            star: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1"><path d="M12 2l3 6.6 7.2.8-5.3 4.9 1.5 7.1L12 17.8 5.6 21.4l1.5-7.1L1.8 9.4l7.2-.8L12 2z"/></svg>',
+            pool: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 17c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/><path d="M2 21c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1"/><path d="M7 12V5a3 3 0 0 1 6 0v1"/></svg>',
+            parking: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21V3h7a5 5 0 0 1 0 10H8"/><path d="M8 13h7"/></svg>',
+            solar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-2 8 9-12h-7l2-8z"/></svg>',
+            security: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+            school: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>',
+            shopping: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2l1 5h10l1-5"/><path d="M4 7h16l-1.5 15h-13L4 7z"/></svg>',
+            fuel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18"/><path d="M3 22h18"/><path d="M8 6h4v4H8z"/><path d="M16 8h2l2 3v7a2 2 0 0 1-2 2h-2"/></svg>',
+            airport: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 16l20-7-20-7 4 7-4 7z"/><path d="M6 9h8"/></svg>'
+        };
+        return icons[name] || icons.check;
+    }
+
+    function parseList(value, fallback = []) {
+        if (!value) return fallback;
+        if (Array.isArray(value)) return value;
+        try {
+            const parsed = JSON.parse(value);
+            return Array.isArray(parsed) ? parsed : fallback;
+        } catch {
+            return String(value).split(',').map(item => item.trim()).filter(Boolean);
+        }
+    }
+
+    function formatDateAgo(date) {
+        if (!date) return 'Listed recently';
+        const days = Math.max(0, Math.floor((Date.now() - new Date(date).getTime()) / 86400000));
+        if (days === 0) return 'Listed today';
+        if (days === 1) return 'Listed 1 day ago';
+        return `Listed ${days} days ago`;
+    }
+
+    function getAmenityIcon(amenity) {
+        const text = String(amenity).toLowerCase();
+        if (text.includes('pool')) return 'pool';
+        if (text.includes('park') || text.includes('garage')) return 'parking';
+        if (text.includes('solar') || text.includes('power')) return 'solar';
+        if (text.includes('security')) return 'security';
+        return 'check';
+    }
+
+    function getBadge(property) {
+        if (property.price_reduced) return '<span class="badge badge-reduced">Price Reduced</span>';
+        if (property.featured) return '<span class="badge badge-featured">Featured</span>';
+        const created = property.created_at ? new Date(property.created_at).getTime() : 0;
+        const isNew = created && ((Date.now() - created) / 86400000) <= 7;
+        return `<span class="badge badge-new">${isNew ? 'New Listing' : 'For Sale'}</span>`;
     }
     
     function escapeHtml(str) {
@@ -920,7 +1389,7 @@
     async function loadProperties() {
         const { data, error } = await supabase
             .from('properties')
-            .select('*')
+            .select('*, property_images(id, image_url, is_primary, display_order), agents(id, name, position, phone, email)')
             .eq('status', 'Available')
             .order('created_at', { ascending: false });
         
@@ -945,45 +1414,79 @@
         }
         
         container.innerHTML = filteredProperties.map(property => {
-            const description = property.description ? property.description.substring(0, 110) + '...' : '';
-            const amenities = property.amenities ? (Array.isArray(property.amenities) ? property.amenities : JSON.parse(property.amenities || '[]')) : [];
-            const primaryImage = property.image_url || '/assets/placeholder.jpg';
+            const amenities = parseList(property.amenities, ['Swimming Pool', 'Parking', 'Solar Power Backup', '24/7 Security']);
+            const nearby = parseList(property.nearby, ['School 5 min away', 'Shopping Centre 3 min away', 'Fuel Station 2 min away', 'Airport 25 min away']);
+            const images = parseList(property.images, [])
+                .concat((property.property_images || []).map(img => img.image_url))
+                .filter(Boolean);
+            const primaryImage = property.image_url || images[0] || '/assets/placeholder.jpg';
+            const photoCount = Math.max(images.length || (property.image_url ? 1 : 0), 1);
+            const agent = Array.isArray(property.agents) ? property.agents[0] : property.agents;
+            const agentName = agent?.name || property.agent_name || 'Property Agent';
+            const agentRating = property.agent_rating || agent?.rating || '4.9';
+            const verified = property.verified !== false;
+            const type = property.title || property.property_type || 'Premium Property';
             
             return `
                 <div class="property-card">
                     <div class="property-image">
                         <img src="${escapeHtml(primaryImage)}" alt="${escapeHtml(property.title)}" onerror="this.src='/assets/placeholder.jpg'">
-                        <span class="property-status">${escapeHtml(property.status || 'Available')}</span>
-                        ${property.featured ? '<span class="property-badge">Featured</span>' : ''}
+                        <div class="image-overlay">
+                            <div class="overlay-row">
+                                ${getBadge(property)}
+                                <div class="image-actions">
+                                    <button class="icon-action" type="button" aria-label="Save property">${icon('heart')}</button>
+                                    <button class="icon-action" type="button" aria-label="Share property">${icon('share')}</button>
+                                    <button class="icon-action" type="button" aria-label="View virtual tour">${icon('video')}</button>
+                                </div>
+                            </div>
+                            <span class="photo-count">${photoCount} ${photoCount === 1 ? 'Photo' : 'Photos'}</span>
+                        </div>
                     </div>
                     <div class="property-content">
-                        <h3 class="property-title">${escapeHtml(property.title)}</h3>
+                        <div class="property-price">${formatPrice(property.price)}</div>
+                        <div class="property-features">
+                            ${property.bedrooms ? `<span class="feature-pill">${icon('bed')}${property.bedrooms} Bed</span>` : ''}
+                            ${property.bathrooms ? `<span class="feature-pill">${icon('bath')}${property.bathrooms} Bath</span>` : ''}
+                            ${property.size ? `<span class="feature-pill">${icon('area')}${property.size} ${escapeHtml(property.size_unit || 'sqm')}</span>` : ''}
+                        </div>
+                        <h3 class="property-title">${escapeHtml(type)}</h3>
                         <div class="property-location">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            ${icon('location')}
                             ${escapeHtml(property.location)}
                         </div>
-                        
-                        <div class="property-features-grid">
-                            ${property.bedrooms ? `<div class="feature-item"><strong>${property.bedrooms}</strong><span>Beds</span></div>` : ''}
-                            ${property.bathrooms ? `<div class="feature-item"><strong>${property.bathrooms}</strong><span>Baths</span></div>` : ''}
-                            ${property.size ? `<div class="feature-item"><strong>${property.size}</strong><span>${property.size_unit || 'sqm'}</span></div>` : ''}
-                        </div>
-                        
-                        ${description ? `<p class="property-description">${escapeHtml(description)}</p>` : ''}
-                        
-                        ${amenities.length > 0 ? `
+                        ${verified ? `<div class="verified-row">${icon('check')}Verified</div>` : ''}
                         <div class="property-amenities">
-                            <span class="amenities-label">Key Amenities</span>
                             <ul class="amenities-list">
-                                ${amenities.slice(0, 3).map(amenity => `<li>${escapeHtml(amenity)}</li>`).join('')}
-                                ${amenities.length > 3 ? `<li>+${amenities.length - 3} more</li>` : ''}
+                                ${amenities.slice(0, 4).map(amenity => `<li>${icon(getAmenityIcon(amenity))}${escapeHtml(amenity)}</li>`).join('')}
                             </ul>
                         </div>
-                        ` : ''}
-                        
+                        <div class="desktop-extra">
+                            <div>
+                                <span class="amenities-label">Nearby</span>
+                                <ul class="nearby-list">
+                                    ${nearby.slice(0, 4).map(item => `<li>${icon(item.toLowerCase().includes('school') ? 'school' : item.toLowerCase().includes('shop') || item.toLowerCase().includes('mall') ? 'shopping' : item.toLowerCase().includes('fuel') ? 'fuel' : 'airport')}${escapeHtml(item)}</li>`).join('')}
+                                </ul>
+                            </div>
+                            <div class="listed-date">${icon('calendar')}${formatDateAgo(property.created_at)}</div>
+                            <div class="agent-line">${icon('star')}Agent: ${escapeHtml(agentName)} ${escapeHtml(String(agentRating))}</div>
+                        </div>
+                        <div class="mobile-extra">
+                            <div>
+                                <span class="amenities-label">Nearby</span>
+                                <ul class="nearby-list">
+                                    ${nearby.slice(0, 3).map(item => `<li>${icon(item.toLowerCase().includes('school') ? 'school' : item.toLowerCase().includes('shop') || item.toLowerCase().includes('mall') ? 'shopping' : 'airport')}${escapeHtml(item)}</li>`).join('')}
+                                </ul>
+                            </div>
+                            <div class="agent-line">${icon('star')}Agent ${escapeHtml(String(agentRating))}</div>
+                        </div>
+                        <div class="listed-date">${icon('calendar')}${formatDateAgo(property.created_at)}</div>
                         <div class="property-footer">
-                            <span class="property-price">${formatPrice(property.price)}</span>
-                            <a href="/property-detail.html?id=${property.id}" class="view-btn">View Details →</a>
+                            <button type="button" class="mobile-expand-btn">More Details</button>
+                            <div class="card-actions">
+                                <a href="/property-detail.html?id=${property.id}" class="view-btn">View Details</a>
+                                <button type="button" class="tour-btn" onclick="document.getElementById('contact-modal').showModal()">Schedule Tour</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1081,6 +1584,14 @@
         mobileBtn?.addEventListener('click', () => {
             navMenu.classList.toggle('active');
             mobileBtn.classList.toggle('active');
+        });
+
+        document.getElementById('properties-list').addEventListener('click', (event) => {
+            const expandBtn = event.target.closest('.mobile-expand-btn');
+            if (!expandBtn) return;
+            const card = expandBtn.closest('.property-card');
+            card.classList.toggle('expanded');
+            expandBtn.textContent = card.classList.contains('expanded') ? 'Show Less' : 'More Details';
         });
     }
     
